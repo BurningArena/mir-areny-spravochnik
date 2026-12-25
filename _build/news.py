@@ -39,6 +39,14 @@ def picture(n, cls):
     return '<img class="%s" src="%s" alt="%s" width="1080" height="720">' % (cls, e(n['img']), e(n.get('alt', '')))
 
 
+def shots(n):
+    # необязательные снимки на странице новости: "shots": [{"img", "alt", "text", "w", "h"}]
+    out = ''.join('<figure><a href="%s"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy"></a>%s</figure>' % (
+        e(x['img']), e(x['img']), e(x.get('alt') or x.get('text', '')), x['w'], x['h'],
+        '<figcaption>%s</figcaption>' % e(x['text']) if x.get('text') else '') for x in n.get('shots') or [])
+    return '<div class="nshots">%s</div>' % out if out else ''
+
+
 def post_card(n):
     p = '/news/%s/' % nslug(n)
     return ('<article class="post">' + picture(n, 'npic') + '<span class="k">%s</span><time datetime="%s">%s</time><h3><a href="%s">%s</a></h3>%s</article>' % (
@@ -59,11 +67,11 @@ def news_page(i, n):
     fl = forum_link(n)
     others = [x for x in NEWS if x is not n][:4]
     body = ('<article class="mob newsp">\n<header class="phead"><span class="eyebrow">%s</span><h1>%s</h1>\n'
-            '<p class="muted"><time datetime="%s">%s</time></p></header>\n%s%s%s%s\n</article>\n'
+            '<p class="muted"><time datetime="%s">%s</time></p></header>\n%s%s%s%s%s\n</article>\n'
             '<section><h2>Другие новости</h2><div class="news">%s</div><p><a class="btn" href="/news/">Все новости</a></p></section>') % (
         e(n.get('tag', 'Новости')), e(n['title']), e(n['date']), rudate(n['date']), picture(n, 'nbig'),
         ('<p class="lead">%s</p>' % e(n['text'])) if n.get('text') else '',
-        ('<ul class="nlist">%s</ul>' % items) if items else '',
+        ('<ul class="nlist">%s</ul>' % items) if items else '', shots(n),
         ('<p class="btns">%s%s</p>' % (('<a class="btn hot" href="%s">%s</a> ' % (e(n['link']), e(n.get('linktext') or 'Открыть раздел'))) if (n.get('link') or '').startswith(('/', PLAY)) else '',
                                         ('<a class="btn%s" href="%s">Обсудить на форуме</a>' % ('' if n.get('link') else ' hot', e(fl))) if fl else '')) if fl or n.get('link') else '',
         ''.join(post_card(x) for x in others))
