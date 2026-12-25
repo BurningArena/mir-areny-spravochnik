@@ -8,7 +8,7 @@
 import datetime, email.utils, html, json, os, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from config import FORUM, NAME, ROOT, SITE, V, e, page, write  # noqa: E402
+from config import FORUM, NAME, PLAY, ROOT, SITE, V, e, page, write  # noqa: E402
 import items as IT  # noqa: E402
 
 NEWS = json.load(open(os.path.join(ROOT, 'news.json'), encoding='utf-8'))
@@ -32,9 +32,16 @@ def forum_link(n):
     return u if FORUM and u.startswith(FORUM + '/') else ''
 
 
+def picture(n, cls):
+    # необязательная картинка новости: "img" — путь от корня сайта (3:2), "alt" — что на ней
+    if not (n.get('img') or '').startswith('/'):
+        return ''
+    return '<img class="%s" src="%s" alt="%s" width="1080" height="720">' % (cls, e(n['img']), e(n.get('alt', '')))
+
+
 def post_card(n):
     p = '/news/%s/' % nslug(n)
-    return ('<article class="post"><span class="k">%s</span><time datetime="%s">%s</time><h3><a href="%s">%s</a></h3>%s</article>' % (
+    return ('<article class="post">' + picture(n, 'npic') + '<span class="k">%s</span><time datetime="%s">%s</time><h3><a href="%s">%s</a></h3>%s</article>' % (
         e(n.get('tag', '')), e(n['date']), rudate(n['date']), p, e(n['title']), ('<p>%s</p>' % e(n['text'])) if n.get('text') else ''))
 
 
@@ -52,12 +59,12 @@ def news_page(i, n):
     fl = forum_link(n)
     others = [x for x in NEWS if x is not n][:4]
     body = ('<article class="mob newsp">\n<header class="phead"><span class="eyebrow">%s</span><h1>%s</h1>\n'
-            '<p class="muted"><time datetime="%s">%s</time></p></header>\n%s%s%s\n</article>\n'
+            '<p class="muted"><time datetime="%s">%s</time></p></header>\n%s%s%s%s\n</article>\n'
             '<section><h2>Другие новости</h2><div class="news">%s</div><p><a class="btn" href="/news/">Все новости</a></p></section>') % (
-        e(n.get('tag', 'Новости')), e(n['title']), e(n['date']), rudate(n['date']),
+        e(n.get('tag', 'Новости')), e(n['title']), e(n['date']), rudate(n['date']), picture(n, 'nbig'),
         ('<p class="lead">%s</p>' % e(n['text'])) if n.get('text') else '',
         ('<ul class="nlist">%s</ul>' % items) if items else '',
-        ('<p class="btns">%s%s</p>' % (('<a class="btn hot" href="%s">Открыть раздел</a> ' % e(n['link'])) if (n.get('link') or '').startswith('/') else '',
+        ('<p class="btns">%s%s</p>' % (('<a class="btn hot" href="%s">%s</a> ' % (e(n['link']), e(n.get('linktext') or 'Открыть раздел'))) if (n.get('link') or '').startswith(('/', PLAY)) else '',
                                         ('<a class="btn%s" href="%s">Обсудить на форуме</a>' % ('' if n.get('link') else ' hot', e(fl))) if fl else '')) if fl or n.get('link') else '',
         ''.join(post_card(x) for x in others))
     desc = n.get('text') or n['title']
