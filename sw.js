@@ -6,11 +6,11 @@
    чтобы справочник открывался без интернета.
    VERSION сборка ставит сама по содержимому сайта: любое изменение доходит до всех без ручного сброса.
    Всё, что берётся из сети, проверяется на сервере (no-cache): иначе браузер ещё 10 минут отдаёт старую страницу. */
-var VERSION = 'mir-23e6005b99';
+var VERSION = 'mir-f0f8cb8b19';
 var PAGES = VERSION + '-pages', ASSETS = VERSION + '-assets';
 var CORE = ['/', '/offline/', '/mobs/', '/items/', '/locations/', '/tools/', '/news/', '/map/',
   '/gde-dobyt/', '/kogo-bit/', '/sravnenie/', '/remesla/', '/redkaya-dobycha/', '/recepty/', '/umeniya/', '/magiya/', '/kalkulyator/'];
-var CORE_ASSETS = ['/assets/site.css?v=9', '/assets/tools.js?v=13', '/assets/calc.js?v=4', '/assets/fonts.css', '/assets/fonts-map.css', '/assets/db.json?v=7', '/assets/item_ids.json?v=7', '/assets/spells.json?v=7',
+var CORE_ASSETS = ['/assets/site.css?v=9', '/assets/tools.js?v=14', '/assets/calc.js?v=4', '/assets/fonts.css', '/assets/fonts-map.css', '/assets/db.json?v=8', '/assets/item_ids.json?v=8', '/assets/spells.json?v=8',
   '/favicon.svg', '/favicon.png', '/icons/icon-192.png'];
 
 function fresh(u) { return new Request(u, { cache: 'reload' }); }

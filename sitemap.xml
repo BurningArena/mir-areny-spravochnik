@@ -46,9 +46,7 @@
   <url><loc>https://arena2d-fans.ru/items/aura-lazurnogo-drakona/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/aura-ledyanogo-drakona/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/aura-morskogo-drakona/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/aura-ognennogo-drakona/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/aura-viverna/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/aura-vostochnogo-drakona/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/blistayuschiy-mech/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/boevaya-shpaga/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/boevoy-luk/</loc><priority>0.6</priority></url>
@@ -820,4 +818,6 @@
   <url><loc>https://arena2d-fans.ru/news/2026-12-24-reytingi-igrokov-i-klanov/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-24-zadaniya-dnya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-25-obnovlenie-25-dekabrya-telefony-chat-i/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/news/2026-12-26-bolshoe-obnovlenie-26-dekabrya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/news/2026-12-26-dvoynoy-opyt-na-vse-prazdniki/</loc><priority>0.6</priority></url>
 </urlset>
