@@ -1336,7 +1336,7 @@
   "скребок для шкуры волка": "scraper",
   "скребок для шкуры медведя": "scraper",
   "скребок для шкуры гоблина": "scraper",
-  "шкатулка": "rest",
+  "шкатулка": "potion",
   "обручальное кольцо": "ring",
   "золотое кольцо": "ring",
   "бревна сосны": "wood",
@@ -1660,6 +1660,7 @@
   "рецепт: пояс духов": "recipe",
   "зелье опыта +30%": "potion",
   "зелье скорости +20%": "potion",
+  "зелье опыта +30% (подарок)": "potion",
   "ключевая вода": "drink",
   "морс": "drink",
   "аура Виверна": "aura",
@@ -1862,7 +1863,9 @@
   "настойка гинкго": "potion",
   "отвар мяты": "potion",
   "отвар ромашки": "potion",
-  "настойка белладонны": "potion"
+  "настойка белладонны": "potion",
+  "силовой удар мастера (подарок)": "strike",
+  "пирог (подарок)": "food"
  },
  "mana": {
   "ключевая вода": 50,
@@ -2321,7 +2324,10 @@
     "bow",
     "dex"
    ],
-   "au": null
+   "au": [
+    60,
+    80
+   ]
   },
   "zaschitnitsa-vrat": {
    "crit": true,
@@ -2331,7 +2337,10 @@
     "bow",
     "dex"
    ],
-   "au": null
+   "au": [
+    60,
+    80
+   ]
   },
   "starshaya-zaschitnitsa-vrat": {
    "crit": true,
@@ -2341,7 +2350,10 @@
     "bow",
     "dex"
    ],
-   "au": null
+   "au": [
+    100,
+    130
+   ]
   },
   "zaschitnitsa-koridora": {
    "crit": true,
@@ -2351,7 +2363,10 @@
     "bow",
     "dex"
    ],
-   "au": null
+   "au": [
+    75,
+    95
+   ]
   },
   "starshaya-zaschitnitsa-koridora": {
    "crit": true,
@@ -2362,7 +2377,10 @@
     "dex",
     "def"
    ],
-   "au": null
+   "au": [
+    100,
+    130
+   ]
   },
   "zaschitnitsa-kristalla": {
    "crit": true,
@@ -2373,7 +2391,10 @@
     "dex",
     "def"
    ],
-   "au": null
+   "au": [
+    200,
+    300
+   ]
   },
   "molodoy-medved": {
    "crit": false,

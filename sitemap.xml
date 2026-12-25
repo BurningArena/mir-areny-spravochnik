@@ -312,6 +312,7 @@
   <url><loc>https://arena2d-fans.ru/items/pila-dlya-kedra/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/pila-dlya-sosny/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/pila-dlya-yasenya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/items/pirog-podarok/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/pirog/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/plasch-strazha/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/plasch-zakata/</loc><priority>0.6</priority></url>
@@ -644,6 +645,7 @@
   <url><loc>https://arena2d-fans.ru/items/shtany-zhestokosti/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/sila-vetra/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/silovoy-udar-lyubitelya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/items/silovoy-udar-mastera-podarok/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/silovoy-udar-mastera/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/silovoy-udar-novichka/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/silovoy-udar-professionala/</loc><priority>0.6</priority></url>
@@ -761,6 +763,7 @@
   <url><loc>https://arena2d-fans.ru/items/yasenevyy-sunduk/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/yasenevyy-totem/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/yubka-iz-medvezhey-kozhi/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/items/zele-opyta-30-podarok/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/zele-opyta-30/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/zele-skorosti-20/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/zhaket-serogo-lna/</loc><priority>0.6</priority></url>
@@ -888,6 +891,7 @@
   <url><loc>https://arena2d-fans.ru/news/2026-12-24-zadaniya-dnya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-25-obnovlenie-25-dekabrya-telefony-chat-i/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-bolshoe-obnovlenie-26-dekabrya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/news/2026-12-26-dobycha-v-zamke-shkatulki-i-baza/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-dvoynoy-opyt-na-vse-prazdniki/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/belyy-mag/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/broker/</loc><priority>0.6</priority></url>
