@@ -25,7 +25,7 @@ def mobs_index():
         IT.mob_link(m), AGR if m[3] else '', m[2], num(m[4]), num(m[5]), e(', '.join(l[0] for l in m[6][:2]))) for m in D['m'])
     lo, hi = D['m'][0], D['m'][-1]
     body = ('<header class="phead"><span class="eyebrow">Бестиарий</span><h1>Все монстры</h1><p class="lead">%s, от мышей у городских ворот до стражниц %d уровня. '
-            'Нажмите на монстра, чтобы увидеть добычу и места обитания. Пометка «агр.» значит, что он нападает первым.</p></header>\n'
+            'Нажмите на монстра, чтобы увидеть добычу и места обитания, или откройте <a href="/baza/monstry/">таблицу с боевыми качествами</a>. Пометка «агр.» значит, что он нападает первым.</p></header>\n'
             '<div class="scroll"><table class="stack"><thead><tr><th>Монстр</th><th class=\'n\'>Ур.</th><th class=\'n\'>HP</th><th class=\'n\'>Опыт</th><th>Где обитает</th></tr></thead><tbody>%s</tbody></table></div>') % (
         cap(mobs_w(len(D['m']))), hi[2], tr)
     return page('/mobs/', 'Все монстры игры «%s» — бестиарий: уровни, здоровье, опыт' % NAME,
@@ -33,6 +33,7 @@ def mobs_index():
 
 
 def mob_page(m):
+    import baza as KB
     name, sl, lvl, agr, hp, exp, locs, loot = m
     total = SPAWNS.get(sl, 0)
     where = ', '.join(l[0] for l in locs[:3]) + (' и ещё в %d' % (len(locs) - 3) if len(locs) > 3 else '')
@@ -48,10 +49,10 @@ def mob_page(m):
     near = sorted((x for x in D['m'] if x is not m), key=lambda x: (abs(x[2] - lvl), x[2]))[:6]
     body = ('<article class="mob">\n<header class="phead"><span class="eyebrow">Бестиарий</span><h1>%s%s</h1>\n<p class="lead">%s</p></header>\n'
             '<div class="stats">\n  <div><span>Уровень</span><b>%d</b></div>\n  <div><span>Здоровье</span><b>%s</b></div>\n  <div><span>Опыт</span><b>%s</b></div>\n'
-            '  <div><span>Поведение</span><b%s>%s</b></div>\n</div>\n<div class="cols">\n<section><h2>Добыча</h2>%s</section>\n'
+            '  <div><span>Поведение</span><b%s>%s</b></div>\n</div>\n%s\n<div class="cols">\n<section><h2>Добыча</h2>%s</section>\n'
             "<section><h2>Где обитает</h2><ul class='list'>%s</ul><p><a class=\"btn\" href=\"/map/#mob=%s\">Показать на карте</a> <a class=\"btn\" href=\"/sravnenie/?m=%s\">Сравнить</a></p></section>\n</div>\n%s\n"
             '<section><h2>Монстры похожего уровня</h2><div class="chips">%s</div></section>\n</article>') % (
-        IT.mob_ico(sl, 'ico big'), e(name), e(lead), lvl, num(hp), num(exp), ' class="agr"' if agr else '', 'Агрессивный' if agr else 'Мирный', lt, ll, sl, sl, REP,
+        IT.mob_ico(sl, 'ico big'), e(name), e(lead), lvl, num(hp), num(exp), ' class="agr"' if agr else '', 'Агрессивный' if agr else 'Мирный', KB.mob_block(sl), lt, ll, sl, sl, REP,
         ''.join("<a href='/mobs/%s/'>%s%s <i>%d ур.</i></a>" % (x[1], IT.mob_ico(x[1]), e(x[0]), x[2]) for x in near))
     top = [x[0] for x in sorted(loot, key=lambda x: (not x[0].startswith('рецепт'), x[2] or 0)) if x[0] != 'золотые монеты'][:4]
     desc = '%s в игре «%s»: %d уровень, %s HP, %s. Где обитает: %s.%s' % (name, NAME, lvl, num(hp), 'агрессивный' if agr else 'мирный', ', '.join(l[0] for l in locs[:3]),
@@ -86,6 +87,9 @@ def locs_index():
 
 
 def loc_page(l):
+    import baza as KB
+    folk = KB.residents(l)
+    live = '<section><h2>Жители</h2>%s</section>' % KB.simple_table(['Кто', 'Координаты', 'Чем поможет'], [[KB.npc_link(n), ', '.join(KB.xy(*p) for p in at), e(KB.ABOUT[n][0])] for n, at in folk]) if folk else ''
     ms, tr, mi = loc_info(l)
     nt, nm = sum(x[2] for x in tr), sum(x[2] for x in mi)
     bits = []
@@ -106,7 +110,7 @@ def loc_page(l):
             '  <div><span>Тип</span><b>%s</b></div>\n  <div><span>Видов монстров</span><b>%d</b></div>\n  <div><span>Деревьев</span><b>%s</b></div>\n  <div><span>Рудников</span><b>%d</b></div>\n</div>\n%s\n%s\n'
             '<section><h2>На карте</h2><p>Координаты: от %d, %d до %d, %d — так же, как на мини-карте в игре. Монстры, деревья и рудники за границами отнесены к ближайшей локации.</p>'
             '<p><a class="btn hot" href="/map/#b=%d,%d,%d,%d">Показать локацию на карте</a></p></section>\n%s\n</article>') % (
-        l[2], e(l[0]), e(lead), l[2], len(ms), num(nt), nm, mt, ('<div class="cols">%s</div>' % two) if tr and mi else two, *l[3:7], *l[3:7], REP)
+        l[2], e(l[0]), e(lead), l[2], len(ms), num(nt), nm, live + mt, ('<div class="cols">%s</div>' % two) if tr and mi else two, *l[3:7], *l[3:7], REP)
     path = '/locations/%s/' % l[1]
     return path, page(path, '%s — %s: монстры, деревья, рудники | %s' % (l[0], l[2].lower(), NAME), '%s, %s в игре «%s». %s Координаты и карта.' % (l[0], l[2].lower(), NAME, lead),
                       [HOME, ('Локации', '/locations/'), (l[0], path)], body, SITE + '/img/og/locations/%s.jpg' % l[1])
@@ -138,6 +142,7 @@ def rare():
 
 # ---------- инструменты ----------
 TOOLS = [
+    ('/baza/', 'База знаний', 'Правила игры, все вещи по разделам, жители, задания и ответы на вопросы.'),
     ('/items/', 'Все предметы', 'Оружие, доспехи, рецепты, инструменты и ресурсы: где взять и сколько стоит.'),
     ('/umeniya/', 'Навыки', 'Что даёт каждый из 19 навыков, как его качать и как устроена «Башня».'),
     ('/magiya/', 'Магия', 'Все 80 заклинаний: уровень, мана, время чтения и действие.'),

@@ -26,11 +26,13 @@
   var TOOLS = [['Рубка леса и добыча руды', '/remesla/', 'ремесла ремёсла рубка лес руда рудник дерево'], ['Навыки и «Башня»', '/umeniya/', 'навыки умения башня прокачка скилл класс воин силовой удар уворот меткий критический второе дыхание каменная стрела стальное тело отравленное оружие'], ['Магия', '/magiya/', 'магия заклинания маг мана стихии свет хаос'], ['Рецепты', '/recepty/', 'рецепты крафт кузнец плотник портной'], ['Самая редкая добыча', '/redkaya-dobycha/', 'редкая добыча редкие предметы шанс'], ['Калькулятор крафта', '/kalkulyator/', 'калькулятор крафт сколько руды слитков досок кожи сырьё посчитать'], ['Где добыть?', '/gde-dobyt/', 'где добыть предмет добыча лут дроп ресурсы'], ['Кого бить на моём уровне', '/kogo-bit/', 'кого бить прокачка уровень опыт фарм'], ['Сравнение монстров', '/sravnenie/', 'сравнение сравнить монстров'], ['Карта ресурсов и монстров', '/map/', 'карта мира ресурсы монстры'], ['Все монстры', '/mobs/', 'бестиарий монстры мобы'], ['Все предметы', '/items/', 'предметы вещи оружие броня'], ['Все локации', '/locations/', 'локации города замки']];
   var SPP = null;   // заклинания нужны только поиску, поэтому грузятся вместе с ним
   function spells() { return SPP || (SPP = fetch('/assets/spells.json?v={{V_data}}').then(function (r) { return r.json(); }).catch(function () { return []; })); }
+  var KBP = null;   // статьи, жители, задания и вопросы базы знаний — тоже только для поиска
+  function kb() { return KBP || (KBP = fetch('/assets/poisk.json?v={{V_data}}').then(function (r) { return r.json(); }).catch(function () { return []; })); }
   var ov;
   function openSearch() {
     if (!ov) {
       ov = document.createElement('div'); ov.className = 'sov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Поиск по сайту');
-      ov.innerHTML = '<div class="sbox"><div class="srow"><input type="search" placeholder="Монстр, предмет, заклинание…" aria-label="Что искать" autocomplete="off"><button type="button" class="sx" aria-label="Закрыть">Esc</button></div><div class="sres" aria-live="polite"></div></div>';
+      ov.innerHTML = '<div class="sbox"><div class="srow"><input type="search" placeholder="Вещь, монстр, житель, вопрос…" aria-label="Что искать" autocomplete="off"><button type="button" class="sx" aria-label="Закрыть">Esc</button></div><div class="sres" aria-live="polite"></div></div>';
       document.body.appendChild(ov);
       var inp = ov.querySelector('input'), res = ov.querySelector('.sres');
       ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.sx')) closeSearch(); });
@@ -42,8 +44,8 @@
       var tm; inp.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { run(inp.value); }, 80); });
       function run(v) {
         var q = norm(v);
-        if (q.length < 2) { res.innerHTML = '<p class="muted">Например: <i>волк</i>, <i>посох мага</i>, <i>Молния</i>, <i>Вилла Гохи</i>, <i>кедр</i></p>'; return; }
-        Promise.all([db(), spells()]).then(function (all) {
+        if (q.length < 2) { res.innerHTML = '<p class="muted">Например: <i>волк</i>, <i>посох мага</i>, <i>Молния</i>, <i>Вилла Гохи</i>, <i>кедр</i>, <i>как создать клан</i></p>'; return; }
+        Promise.all([db(), spells(), kb()]).then(function (all) {
           if (norm(inp.value) !== q) return;
           var D = all[0], out = [];
           D.m.forEach(function (m) { var s = score(m[0], q); if (s >= 0) out.push([s, 'Монстр', m[0], '/mobs/' + m[1] + '/', m[2] + ' ур. · ' + num(m[4]) + ' HP']); });
@@ -52,6 +54,13 @@
           Object.keys(ICO).forEach(function (n) { var s = score(n, q); if (s >= 0) out.push([s + (/^рецепт/.test(n) ? .7 : .5), 'Предмет', n, itemUrl(n), items[n] ? 'падает с ' + items[n] + ' ' + (items[n] % 10 === 1 && items[n] % 100 !== 11 ? 'монстра' : 'монстров') : '']); });
           all[1].forEach(function (x) { var s = score(x.name, q); if (s >= 0) out.push([s + .4, 'Заклинание', x.name, '/magiya/#' + x.id, x.lvl + ' ур. · ' + x.mp + ' маны']); });
           D.r.forEach(function (r) { var s = score(r[0], q); if (s >= 0) out.push([s + .5, r[1], r[0], '/gde-dobyt/?q=' + encodeURIComponent(r[0]), 'навык ' + r[2]]); });
+          var words = q.split(/[\s?,.]+/).filter(function (w) { return w.length > 2 && !/^(как|где|что|кто|чем|для|мне|или|это|если|когда|почему|можно|нужно|зачем|куда|сколько)$/.test(w); });
+          all[2].forEach(function (x) {
+            var s = score(x[1], q), k = norm(x[1] + ' ' + x[3]);
+            if (s < 0 && x[3] && k.indexOf(q) >= 0) s = 2.5;
+            if (s < 0 && words.length && (words.length > 1 || words[0] !== q) && words.every(function (w) { return k.indexOf(w.length > 5 ? w.slice(0, -2) : w) >= 0; })) s = 3.2;
+            if (s >= 0) out.push([s + (x[0] === 'Вопрос' ? .6 : x[0] === 'Правила' || x[0] === 'Раздел' ? .1 : .3), x[0], x[1], x[2], x[4]]);
+          });
           TOOLS.forEach(function (t) { if (norm(t[2]).indexOf(q) >= 0 || norm(t[0]).indexOf(q) >= 0) out.push([4, 'Раздел', t[0], t[1], '']); });
           out.sort(function (a, b) { return a[0] - b[0] || a[2].localeCompare(b[2], 'ru'); });
           res.innerHTML = out.length ? out.slice(0, 14).map(function (r) { return '<a href="' + r[3] + '"><i>' + esc(r[1]) + '</i><b>' + (r[1] === 'Монстр' ? mobIco(r[3].split('/')[2]) : r[1] === 'Предмет' ? itemIco(r[2]) : '') + esc(r[2]) + '</b><span>' + esc(r[4]) + '</span></a>'; }).join('') + (out.length > 14 ? '<p class="muted">Ещё ' + (out.length - 14) + ' — уточни запрос</p>' : '')
@@ -61,7 +70,7 @@
       run('');
     }
     ov.hidden = false; document.documentElement.style.overflow = 'hidden';
-    var i = ov.querySelector('input'); i.focus(); i.select(); db(); spells(); goal('site_search');
+    var i = ov.querySelector('input'); i.focus(); i.select(); db(); spells(); kb(); goal('site_search');
   }
   function closeSearch() { if (ov) { ov.hidden = true; document.documentElement.style.overflow = ''; } }
   document.addEventListener('click', function (e) { if (e.target.closest('[data-search]')) { e.preventDefault(); openSearch(); } });

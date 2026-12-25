@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://arena2d-fans.ru/</loc><priority>1.0</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/gde-dobyt/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/items/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/kalkulyator/</loc><priority>0.8</priority></url>
@@ -10,12 +11,80 @@
   <url><loc>https://arena2d-fans.ru/map/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/mobs/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/news/</loc><priority>0.8</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/recepty/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/redkaya-dobycha/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/remesla/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/sravnenie/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/tools/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/umeniya/</loc><priority>0.8</priority></url>
+  <url><loc>https://arena2d-fans.ru/voprosy/</loc><priority>0.8</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/</loc><priority>0.8</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/amulety/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/artefakty/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/aury/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/bezopasnost/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/boy/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/brevna/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/broker/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/dengi/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/doski/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/dospehi/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/druzya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/dushi/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/dvoynoy-opyt/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/eda/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/fraktsii/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/gruppa/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/izdeliya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/kirki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/klany/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/klassy/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/koltsa/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/kosti-i-kogti/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/kotomka/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/kotomki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/kozha/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/luki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/mantii/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/mechi/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/molot-igla-rubanok/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/monstry/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/nachalo/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/napitki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/novyy-god/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/obuv/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/ohota/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/opyt/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/pily/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/pisar/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/plaschi/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/pochta/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/posohi/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/poyasa/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/prochee-syre/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/prochnost/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/remeslo/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/ruda/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/schity/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/shkury/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/shlemy/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/shtany/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/silovye-udary/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/skrebki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/slitki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/smert/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/strely/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/svitki-teleporta/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/svitki-umensheniya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/teleporty/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/tigli/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/topory/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/upravlenie/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/zadaniya-dnya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/zamki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/zelya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/zony/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/agromadneyshaya-kotomka/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/almaznaya-mantiya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/almaznoe-koltso/</loc><priority>0.6</priority></url>
@@ -820,4 +889,48 @@
   <url><loc>https://arena2d-fans.ru/news/2026-12-25-obnovlenie-25-dekabrya-telefony-chat-i/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-bolshoe-obnovlenie-26-dekabrya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-dvoynoy-opyt-na-vse-prazdniki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/belyy-mag/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/broker/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/bronnik-pereplut/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/hranitel-zamka-moran/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/hranitel-zamka-nor-laed/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/hranitel-zamka-nulu-kadar/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/hranitel/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/kozhemyaka/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/kristall-zamka/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/kuznets/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/obmennik/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/ofitsiantka-artegona/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/ofitsiantka/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/oruzheynik-volha/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/pisar/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/premium-torgovets/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/privratnik-zamka-moran/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/privratnik-zamka-nor-laed/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/privratnik-zamka-nulu-kadar/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/rynochnyy-torgovets/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/stolyar/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/torgovets-broney/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/torgovets-oruzhiem/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/torgovets-svitkami/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/torgovets/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/npc/trener-navykov/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/desyatyy-uroven/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/dobro-pozhalovat/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/doroga-v-kafemaks/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/gorodskie-sluzhby/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/mech-luk-ili-posoh/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/morskie-volki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/myshi-u-gorodskih-sten/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/pervaya-doska/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/pervaya-kotomka/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/pervyy-slitok/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/po-odezhke-vstrechayut/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/prizraki-nor-laeda/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/rechnye-prizraki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/serye-volki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/uzhasnye-krysy/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/uzhin-i-polevaya-rabota/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/volchata/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/vybor-puti/</loc><priority>0.6</priority></url>
 </urlset>

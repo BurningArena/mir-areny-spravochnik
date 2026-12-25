@@ -7,9 +7,9 @@
    Всё, что берётся из сети, проверяется на сервере (no-cache): иначе браузер ещё 10 минут отдаёт старую страницу. */
 var VERSION = 'mir-{{BUILD}}';
 var PAGES = VERSION + '-pages', ASSETS = VERSION + '-assets';
-var CORE = ['/', '/offline/', '/mobs/', '/items/', '/locations/', '/tools/', '/news/', '/map/',
+var CORE = ['/', '/offline/', '/baza/', '/npc/', '/zadaniya/', '/voprosy/', '/mobs/', '/items/', '/locations/', '/tools/', '/news/', '/map/',
   '/gde-dobyt/', '/kogo-bit/', '/sravnenie/', '/remesla/', '/redkaya-dobycha/', '/recepty/', '/umeniya/', '/magiya/', '/kalkulyator/'];
-var CORE_ASSETS = ['/assets/site.css?v={{V_css}}', '/assets/tools.js?v={{V_tools}}', '/assets/calc.js?v={{V_calc}}', '/assets/fonts.css', '/assets/fonts-map.css', '/assets/db.json?v={{V_data}}', '/assets/item_ids.json?v={{V_data}}', '/assets/spells.json?v={{V_data}}',
+var CORE_ASSETS = ['/assets/site.css?v={{V_css}}', '/assets/tools.js?v={{V_tools}}', '/assets/calc.js?v={{V_calc}}', '/assets/fonts.css', '/assets/fonts-map.css', '/assets/db.json?v={{V_data}}', '/assets/item_ids.json?v={{V_data}}', '/assets/spells.json?v={{V_data}}', '/assets/poisk.json?v={{V_data}}',
   '/favicon.svg', '/favicon.png', '/icons/icon-192.png'];
 
 function fresh(u) { return new Request(u, { cache: 'reload' }); }

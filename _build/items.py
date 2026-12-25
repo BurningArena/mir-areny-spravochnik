@@ -240,13 +240,14 @@ def b_shops(n):
     if not sh:
         return ''
     many = len(prices(n)) > 1
+    import baza as KB
     by = {}
     for who, x, y, buy, _ in sh:
         l, inside = loc_at(x, y)
         by.setdefault((l[0], l[1], inside), []).append((who, x, y, buy))
     tr = ''.join("<tr><td data-l='Где'>%s%s</td><td data-l='Кто'>%s</td></tr>" % (
         '' if inside else 'рядом: ', loc_link((ln, ls)),
-        ', '.join('%s%s <a class="muted" href="/map/#xy=%d,%d">%d, %d</a>' % (e(w), ' (%s)' % e(b) if many else '', x, y, x, y) for w, x, y, b in sorted(v)))
+        ', '.join('%s%s <a class="muted" href="/map/#xy=%d,%d">%d, %d</a>' % (KB.npc_link(w), ' (%s)' % e(b) if many else '', x, y, x, y) for w, x, y, b in sorted(v)))
         for (ln, ls, inside), v in sorted(by.items()))
     return ("<section><h2>Где купить</h2><p>Цена: <b>%s</b>. Навык «Скидка» делает её ниже.</p><div class='scroll'><table class='stack'><thead><tr><th>Где</th><th>Торговец и его координаты</th></tr></thead>"
             "<tbody>%s</tbody></table></div></section>") % (e(' / '.join(prices(n))), tr)
@@ -277,8 +278,17 @@ def min_level(n):
     return RECIPES[rk]['level'] if rk else 0
 
 
+def b_lore(n, KB):
+    d, h = KB.LORE.get(n, ('', ''))
+    if not d and not h:
+        return ''
+    return '<section class="lore"><h2>Описание</h2>%s%s</section>' % ('<p>%s</p>' % e(d) if d else '', '<blockquote>%s</blockquote>' % e(h) if h else '')
+
+
 def item_page(n):
+    import baza as KB          # здесь, а не вверху: baza.py сам берёт отсюда разметку предметов
     c = cat(n)
+    sec = KB.section_of(n)
     rows = sort_rows(DROPS.get(n, []))
     b = best(rows)
     rk = None if c[0] == 'recipe' else BY_RESULT.get(norm(n))
@@ -319,18 +329,18 @@ def item_page(n):
     lead = ' '.join(ways) or 'Предмет игры «%s».' % NAME
     st = ''.join('<div><span>%s</span><b>%s</b></div>' % (e(a), e(v)) for a, v in stats[:4])
     lvl = min_level(n)
-    same = sorted((x for x in ALL if x != n and PROPS[x]['c'] == c[0]), key=lambda x: (abs(min_level(x) - lvl), x))[:8]
-    chips = '<section><h2>Похожие предметы</h2><div class="chips">%s</div></section>' % ''.join(item_link(x) for x in same) if same else ''
-    blocks = [b_props(n), b_recipe(n, True) if n in RECIPES else '', b_recipe(rk, False) if rk else '', b_use(n), b_drops(n), b_chain(n), b_shops(n), b_uses(n)]
+    same = sorted((x for x in ALL if x != n and KB.KINDS[x] == KB.KINDS[n]), key=lambda x: (abs(min_level(x) - lvl), x))[:8]
+    chips = '<section><h2>Похожие предметы <small><a href="%s">весь раздел</a></small></h2><div class="chips">%s</div></section>' % (sec[0], ''.join(item_link(x) for x in same)) if same else ''
+    blocks = [b_lore(n, KB), b_props(n), b_recipe(n, True) if n in RECIPES else '', b_recipe(rk, False) if rk else '', b_use(n), b_drops(n), b_chain(n), b_shops(n), b_uses(n)]
     body = ('<article class="mob">\n<header class="phead"><span class="eyebrow">%s</span><h1>%s</h1>\n<p class="lead">%s</p></header>\n%s\n%s\n'
             '<p class="rep"><button type="button" class="lnk" data-report>Нашли ошибку или знаете больше? Сообщите нам</button></p>\n%s\n</article>') % (
-        c[2], ico(n, 'ico big') + e(cap(n)), e(lead), '<div class="stats">%s</div>' % st if st else '', '\n'.join(x for x in blocks if x), chips)
+        "<a href='%s'>%s</a>" % (sec[0], e(sec[1])), ico(n, 'ico big') + e(cap(n)), e(lead), '<div class="stats">%s</div>' % st if st else '', '\n'.join(x for x in blocks if x), chips)
     path = '/items/%s/' % ITEM_SLUG[n]
     kind = 'состав и где взять' if c[0] == 'recipe' else 'где взять, рецепт и свойства' if rk else 'где взять и для чего нужен' if c[0] in ('res', 'tool') else 'где взять, цена и свойства'
     desc = '%s в игре «%s». %s' % (cap(n), NAME, lead)
     if len(desc) > 240:
         desc = desc[:237].rsplit(' ', 1)[0] + '…'
-    return path, page(path, '%s — %s | %s' % (cap(n), kind, NAME), desc, [('Главная', '/'), ('Предметы', '/items/'), (cap(n), path)], body)
+    return path, page(path, '%s — %s | %s' % (cap(n), kind, NAME), desc, [('Главная', '/'), ('Предметы', '/items/'), (sec[1], sec[0]), (cap(n), path)], body)
 
 
 # ---------- каталог ----------

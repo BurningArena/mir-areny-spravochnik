@@ -17,12 +17,12 @@ FORUM = 'https://forum.arena2d-fans.ru'      # пустая строка — у�
 FORUM_FEED = False                           # показывать на главной свежие темы форума
 REPORT = 'https://vk.me/join/NVCnqEC6NfPI6hRzASA8z0_OZMQvgGF81BE='   # чат, куда уходят сообщения об ошибках
 METRIKA = 115014270
-V = {'css': 9, 'tools': 14, 'calc': 4, 'data': 8}   # номера версий файлов: увеличьте, если правили сам файл
+V = {'css': 10, 'tools': 15, 'calc': 4, 'data': 9}   # номера версий файлов: увеличьте, если правили сам файл
 
 GAME_HOST = GAME.split('//')[1]
 
 LOGO = '<a class="logo" href="/">Мир <span>Арены</span> <small class="fan">справочник</small></a>'
-MENU = [('/mobs/', 'Монстры'), ('/items/', 'Предметы'), ('/locations/', 'Локации'), ('/map/', 'Карта'), ('/magiya/', 'Магия'),
+MENU = [('/baza/', 'База знаний'), ('/mobs/', 'Монстры'), ('/items/', 'Предметы'), ('/map/', 'Карта'), ('/magiya/', 'Магия'),
         ('/tools/', 'Инструменты')] + ([(FORUM + '/', 'Форум')] if FORUM else []) + [('/news/', 'Новости')]
 SEARCH = ('<button class="sbtn" type="button" data-search aria-label="Поиск по сайту"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'
           '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>')

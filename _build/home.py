@@ -5,6 +5,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import FORUM, FORUM_FEED, HOST, NAME, ROOT, SITE, fill, plural, write  # noqa: E402
 import items as IT  # noqa: E402
+import baza as KB  # noqa: E402
 import news as NW  # noqa: E402
 import pages as PG  # noqa: E402
 
@@ -33,6 +34,7 @@ def home():
 ''' if feed else '')
     for k, (n, *w) in cnt.items():
         s = s.replace('{{N_%s}}' % k, IT.num(n)).replace('{{W_%s}}' % k, plural(n, *w))
+    s = s.replace('{{BAZA}}', KB.home_cards())
     s = fill(s.replace('{{MOBS}}', '\0m').replace('{{NEWS}}', '\0n'))
     put('index.html', s.replace('\0m', js(mobs)).replace('\0n', js(NW.NEWS[:3])))
 

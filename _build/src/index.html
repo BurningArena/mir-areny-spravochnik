@@ -45,7 +45,7 @@ a{color:inherit}
 .nav a{flex:none;white-space:nowrap;padding:10px 14px;border-radius:999px;text-decoration:none;color:#c9dcd7;font-weight:600;font-size:15px}
 .nav a:hover{background:rgba(214,238,245,.1);color:#fff}
 .bar .btn{min-height:44px;padding:0 20px}
-@media(max-width:1240px){.nav a{padding:10px 10px}}@media(max-width:1180px){.fan{display:none}}@media(max-width:1080px){.nav a[href="/news/"],.nav a[href="/locations/"]{display:none}}@media(max-width:900px){.nav a[href="/magiya/"]{display:none}}@media(max-width:800px){.nav{display:none}.sbtn{margin-left:auto}}
+@media(max-width:1240px){.nav a{padding:10px 10px}}@media(max-width:1180px){.fan{display:none}}@media(max-width:1080px){.nav a[href="/news/"]{display:none}}@media(max-width:900px){.nav a[href="/magiya/"]{display:none}}@media(max-width:800px){.nav{display:none}.sbtn{margin-left:auto}}
 </style>
 <header class="top"><div class="bar">
   {{LOGO}}
@@ -75,11 +75,24 @@ a{color:inherit}
     <span class="eyebrow">Справочник игрока · бесплатная онлайн-игра в браузере</span>
     <h1>Мир Арены <em>как на ладони</em></h1>
     <p class="sub">Монстры и добыча, рецепты, заклинания, цены торговцев и карта мира — всё, что нужно знать игроку. А сама игра открывается прямо в браузере.</p>
-    <div class="cta"><a class="btn hot" href="{{PLAY}}">Играть бесплатно</a><a class="btn" href="#tools">Найти ответ</a></div>
+    <div class="cta"><a class="btn hot" href="{{PLAY}}">Играть бесплатно</a><a class="btn" href="/baza/">База знаний</a></div>
     <ul class="chips"><li>Без скачивания</li><li>Компьютер и телефон</li><li>Воины, лучники и маги</li><li>Ремёсла и рынок</li><li>PvP и кланы</li></ul>
   </div>
 </section>
 
+<style>
+.kbh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.kbh div{border-radius:22px;padding:18px;background:var(--bg2);border:1px solid var(--line)}
+.kbh h3{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;margin:0 0 10px}
+.kbh img{width:40px;height:40px;border-radius:12px;object-fit:cover;object-position:top;background:rgba(214,238,245,.06);flex:none;margin:0}
+.kbh p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}.kbh a{color:var(--ice);text-decoration:none}.kbh a:hover{color:var(--red2)}
+@media(max-width:1000px){.kbh{grid-template-columns:1fr 1fr}}@media(max-width:560px){.kbh{grid-template-columns:1fr;gap:10px}.kbh div{padding:14px 16px}}
+</style>
+<section class="band" id="baza"><div class="wrap">
+  <div class="nhead"><div><span class="eyebrow">База знаний</span><h2>Всё об игре по полочкам</h2></div><a class="note" href="/baza/">Всё содержание →</a></div>
+  <button class="tsearch" type="button" data-search><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Найти вещь, монстра, жителя или ответ<kbd>/</kbd></button>
+  {{BAZA}}
+</div></section>
 <style>
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:16px;margin-top:40px}
 .tile{position:relative;border-radius:28px;padding:26px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}

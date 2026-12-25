@@ -8,7 +8,7 @@ import os, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import ROOT  # noqa: E402
-import items, mobs, news, pages, home  # noqa: E402
+import items, mobs, baza, news, pages, home  # noqa: E402
 
 if '--no-og' in sys.argv:
     news.OG = None
@@ -22,6 +22,7 @@ for d in os.listdir(os.path.join(ROOT, 'items')):       # страницы пр�
         shutil.rmtree(os.path.join(ROOT, 'items', d))
 mobs.build()
 pages.build()
+baza.build()
 news.build()
 home.build()
 print('страниц в карте сайта:', home.sitemap())
