@@ -6,7 +6,7 @@
    чтобы справочник открывался без интернета.
    VERSION сборка ставит сама по содержимому сайта: любое изменение доходит до всех без ручного сброса.
    Всё, что берётся из сети, проверяется на сервере (no-cache): иначе браузер ещё 10 минут отдаёт старую страницу. */
-var VERSION = 'mir-8dbcc42f77';
+var VERSION = 'mir-14a5f4bfb8';
 var PAGES = VERSION + '-pages', ASSETS = VERSION + '-assets';
 var CORE = ['/', '/offline/', '/baza/', '/npc/', '/zadaniya/', '/voprosy/', '/mobs/', '/items/', '/locations/', '/tools/', '/news/', '/map/',
   '/gde-dobyt/', '/kogo-bit/', '/sravnenie/', '/remesla/', '/redkaya-dobycha/', '/recepty/', '/umeniya/', '/magiya/', '/kalkulyator/'];
