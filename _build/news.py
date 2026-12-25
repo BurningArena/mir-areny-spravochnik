@@ -39,6 +39,14 @@ def picture(n, cls):
     return '<img class="%s" src="%s" alt="%s" width="1080" height="720">' % (cls, e(n['img']), e(n.get('alt', '')))
 
 
+def sections(n):
+    # большая новость по разделам: "sections": [{"h", "text", "items", "shots"}]; всё, кроме "h", необязательно
+    return ''.join('<h2>%s</h2>%s%s%s' % (
+        e(x['h']), ''.join('<p>%s</p>' % e(t) for t in ([x['text']] if x.get('text') else [])),
+        '<ul class="nlist">%s</ul>' % ''.join('<li>%s</li>' % e(i) for i in x['items']) if x.get('items') else '',
+        shots(x)) for x in n.get('sections') or [])
+
+
 def shots(n):
     # необязательные снимки на странице новости: "shots": [{"img", "alt", "text", "w", "h"}]
     out = ''.join('<figure><a href="%s"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy"></a>%s</figure>' % (
@@ -70,8 +78,8 @@ def news_page(i, n):
             '<p class="muted"><time datetime="%s">%s</time></p></header>\n%s%s%s%s%s\n</article>\n'
             '<section><h2>Другие новости</h2><div class="news">%s</div><p><a class="btn" href="/news/">Все новости</a></p></section>') % (
         e(n.get('tag', 'Новости')), e(n['title']), e(n['date']), rudate(n['date']), picture(n, 'nbig'),
-        ('<p class="lead">%s</p>' % e(n['text'])) if n.get('text') else '',
-        ('<ul class="nlist">%s</ul>' % items) if items else '', shots(n),
+        (('<p class="lead">%s</p>' % e(n['text'])) if n.get('text') else '') + (('<p>%s</p>' % e(n['thanks'])) if n.get('thanks') else ''),
+        ('<ul class="nlist">%s</ul>' % items) if items else '', shots(n) + sections(n) + (('<p>%s</p>' % e(n['end'])) if n.get('end') else ''),
         ('<p class="btns">%s%s</p>' % (('<a class="btn hot" href="%s">%s</a> ' % (e(n['link']), e(n.get('linktext') or 'Открыть раздел'))) if (n.get('link') or '').startswith(('/', PLAY)) else '',
                                         ('<a class="btn%s" href="%s">Обсудить на форуме</a>' % ('' if n.get('link') else ' hot', e(fl))) if fl else '')) if fl or n.get('link') else '',
         ''.join(post_card(x) for x in others))
