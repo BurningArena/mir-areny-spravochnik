@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мир Арены — справочник игрока: монстры, вещи, рецепты, магия, карта</title>
+<meta name="description" content="Справочник браузерной игры «Мир Арены»: монстры с добычей и шансами, вещи и цены, 252 рецепта, 80 заклинаний, калькулятор крафта и карта мира.">
+<link rel="canonical" href="https://arena2d-fans.ru/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Мир Арены — справочник игрока">
+<meta property="og:title" content="Мир Арены — справочник игрока"><meta property="og:description" content="Монстры и добыча, рецепты, заклинания, цены торговцев и карта мира браузерной игры «Мир Арены».">
+<meta property="og:url" content="https://arena2d-fans.ru/"><meta property="og:image" content="https://arena2d-fans.ru/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0d1a17">
+<link href="/assets/fonts.css" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Новости игры «Мир Арены»" href="/news/rss.xml">
+<style>
+:root{color-scheme:dark;--bg:#0d1a17;--bg2:#12241f;--ink:#eef6f4;--muted:#9fb8b2;--ice:#d6eef5;--red:#ff5a45;--red2:#ff7b52;--line:rgba(214,238,245,.12);--glass:rgba(214,238,245,.06)}
+:root[data-theme=light]{color-scheme:light;--bg:#eef5f3;--bg2:#e2eeeb;--ink:#0d1a17;--muted:#4b6660;--line:rgba(13,26,23,.12);--glass:rgba(13,26,23,.04)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,Arial,sans-serif;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,52px);font-weight:800}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:800 16px Manrope,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--glass);color:var(--ink);backdrop-filter:blur(8px);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn.hot{background:linear-gradient(135deg,var(--red),var(--red2));border:0;color:#fff;box-shadow:0 10px 40px rgba(255,90,69,.45)}
+.btn:hover{transform:translateY(-2px)}.btn.hot:hover{box-shadow:0 14px 50px rgba(255,90,69,.6)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.eyebrow{display:inline-block;color:var(--red2);font-weight:800;font-size:15px;margin-bottom:14px}
+.px{font-family:"Press Start 2P",monospace;font-weight:400;letter-spacing:0}
+.sub{color:var(--muted);font-size:clamp(17px,1.6vw,19px);max-width:36em}
+.note{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ico[src*="/mobs/ico/"]{background:#e9dfc6;padding:1px;box-sizing:border-box}
+.ico{width:28px;height:28px;vertical-align:middle;margin:-4px 8px -2px 0;border-radius:6px;display:inline-block}.ico.s{width:22px;height:22px;margin:-3px 6px -1px 0;border-radius:5px}</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;padding:12px max(4vw,12px)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(13,26,23,.55);border:1px solid rgba(214,238,245,.14);backdrop-filter:blur(14px);color:#eef6f4}
+.logo{font:800 17px Unbounded,sans-serif;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--red)}.fan{font:700 11px Manrope,sans-serif;padding:3px 8px;border-radius:999px;border:1px solid rgba(214,238,245,.3);color:#c9dcd7;vertical-align:middle;margin-left:4px}
+.nav{display:flex;gap:2px;margin-left:auto;flex:none}
+.nav a{flex:none;white-space:nowrap;padding:10px 14px;border-radius:999px;text-decoration:none;color:#c9dcd7;font-weight:600;font-size:15px}
+.nav a:hover{background:rgba(214,238,245,.1);color:#fff}
+.bar .btn{min-height:44px;padding:0 20px}
+@media(max-width:1240px){.nav a{padding:10px 10px}}@media(max-width:1180px){.fan{display:none}}@media(max-width:1080px){.nav a[href="/news/"],.nav a[href="/locations/"]{display:none}}@media(max-width:900px){.nav a[href="/magiya/"]{display:none}}@media(max-width:800px){.nav{display:none}.sbtn{margin-left:auto}}
+</style>
+<header class="top"><div class="bar">
+  <a class="logo" href="/">Мир <span>Арены</span> <small class="fan">справочник</small></a>
+  <nav class="nav"><a href="/mobs/">Монстры</a><a href="/items/">Предметы</a><a href="/locations/">Локации</a><a href="/map/">Карта</a><a href="/magiya/">Магия</a><a href="/tools/">Инструменты</a><a href="https://forum.arena2d-fans.ru/">Форум</a><a href="/news/">Новости</a></nav>
+  <button class="sbtn" type="button" data-search aria-label="Поиск по сайту"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <a class="btn hot" href="https://mirareny.ru/login#reg">Играть</a>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;padding:140px max(5vw,16px) clamp(40px,7vw,90px);overflow:hidden;color:#eef6f4;isolation:isolate}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transform:scale(1.04);filter:saturate(1.1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(13,26,23,.88) 0%,rgba(13,26,23,.6) 42%,rgba(13,26,23,0) 72%),linear-gradient(180deg,rgba(13,26,23,.55) 0%,rgba(13,26,23,.15) 35%,rgba(13,26,23,.75) 72%,#0d1a17 100%),radial-gradient(ellipse at 20% 80%,rgba(13,26,23,.8),transparent 60%)}
+#snow{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.hero .wrap{width:100%}
+.hero h1{font-size:clamp(46px,8.5vw,112px);font-weight:800;max-width:11ch}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:#d3e4e0;margin:22px 0 30px;font-size:clamp(18px,1.8vw,21px)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta .btn{min-height:58px;font-size:17px;padding:0 32px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0;padding:0;list-style:none}
+.chips li{padding:8px 16px;border-radius:999px;background:rgba(13,26,23,.5);border:1px solid rgba(214,238,245,.18);backdrop-filter:blur(8px);font-size:15px;font-weight:600}
+</style>
+<section class="hero" id="top">
+  <picture><source media="(max-width:700px)" srcset="/img/night-m.webp"><img src="/img/night.webp" alt="Ночной Город Белого камня: герои у ворот" fetchpriority="high"></picture>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow">Справочник игрока · бесплатная онлайн-игра в браузере</span>
+    <h1>Мир Арены <em>как на ладони</em></h1>
+    <p class="sub">Монстры и добыча, рецепты, заклинания, цены торговцев и карта мира — всё, что нужно знать игроку. А сама игра открывается прямо в браузере.</p>
+    <div class="cta"><a class="btn hot" href="https://mirareny.ru/login#reg">Играть бесплатно</a><a class="btn" href="#tools">Найти ответ</a></div>
+    <ul class="chips"><li>Без скачивания</li><li>Компьютер и телефон</li><li>Воины, лучники и маги</li><li>Ремёсла и рынок</li><li>PvP и кланы</li></ul>
+  </div>
+</section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:16px;margin-top:40px}
+.tile{position:relative;border-radius:28px;padding:26px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+a.tile{text-decoration:none;color:inherit}a.tile:hover{border-color:rgba(255,123,82,.55)}
+.tile h3{font-size:22px;font-weight:600}.tile p{margin:0;color:var(--muted)}
+.tile.img{color:#eef6f4;min-height:420px}.tile.img p{color:#d3e4e0}
+.tile.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tile.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(13,26,23,.92));z-index:1}
+.tile.img>*:not(img){position:relative;z-index:2}
+.big{grid-column:span 2;grid-row:span 2}.wide{grid-column:span 2}
+.num{font:800 clamp(44px,5vw,64px)/1 Unbounded,sans-serif;background:linear-gradient(135deg,var(--red),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.skills span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.big{grid-column:span 2;grid-row:auto}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.big,.wide{grid-column:auto}}
+</style>
+<section class="band" id="game"><div class="wrap">
+  <span class="eyebrow">Об игре</span>
+  <h2>Целый мир, который помещается во вкладку браузера</h2>
+  <div class="bento">
+    <article class="tile img big"><img src="/img/world.webp" alt="Отряд у стен замка" loading="lazy"><h3>Большой общий мир</h3><p>Города и замки, острова и леса. Иди куда хочешь: от Города Белого камня до Затерянного Острова.</p></article>
+    <a class="tile" href="/mobs/"><span class="num">72</span><h3>вида монстров</h3><p>От мышей у ворот до стражниц кристалла</p></a>
+    <a class="tile" href="/magiya/"><span class="num">80</span><h3>заклинаний</h3><p>Стихии, свет и хаос</p></a>
+    <a class="tile" href="/recepty/"><span class="num">252</span><h3>рецепта</h3><p>Мечи, луки, посохи, доспехи, мантии</p></a>
+    <a class="tile" href="/locations/"><span class="num">33</span><h3>места на карте</h3><p>Города, замки и дикие земли</p></a>
+    <article class="tile wide"><h3>19 навыков и ни одного готового класса</h3><p>Каждый навык растёт от дела. Кем станет герой, решаешь ты.</p>
+      <div class="skills"><span>Сила</span><span>Ловкость</span><span>Атака</span><span>Защита</span><span>Живучесть</span><span>Стрельба</span><span>Интеллект</span><span>Магия стихий</span><span>Магия света</span><span>Магия хаоса</span><span>Рубка леса</span><span>Горные работы</span><span>Плавильщик</span><span>Кузнец</span><span>Плотник</span><span>Кожевник</span><span>Портной</span><span>Скидка</span><span>Наценка</span></div></article>
+    <article class="tile wide"><h3>Рынок игроков</h3><p>Большую часть снаряжения делают сами игроки. Готовое продают через Брокера: рынок один на все города, цену назначаешь ты.</p></article>
+  </div>
+</div></section>
+
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.way{border-radius:28px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.way img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.way div{padding:24px 26px 26px}.way h3{font-size:22px;font-weight:600;margin-bottom:8px}.way p{margin:0 0 14px;color:var(--muted)}
+.way a{color:var(--ice);font-weight:700;margin-right:14px}
+.vet{margin-top:26px!important}
+@media(max-width:860px){.ways{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ways" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">Кем играть</span>
+  <h2>Воин, лучник или маг</h2>
+  <div class="ways">
+    <article class="way"><img src="/img/way-warrior.webp" alt="Воин бьётся с противником" loading="lazy"><div><h3>Воин</h3><p>Сила даёт урон, Атака — точность, а Ловкость и Защита помогают пережить чужие удары.</p><a href="/items/#sword">Мечи</a><a href="/items/#armor">Доспехи</a></div></article>
+    <article class="way"><img src="/img/shot-bow.webp" alt="Лучник встретил варвара" loading="lazy"><div><h3>Лучник</h3><p>Бьёт издали. Стрелы кончаются и бывают семи видов, от деревянных до кристальных.</p><a href="/items/#bow">Луки</a><a href="/items/#arrow">Стрелы</a></div></article>
+    <article class="way"><img src="/img/shot-magic.webp" alt="Маг вызывает «Ураган»" loading="lazy"><div><h3>Маг</h3><p>Одни заклинания ранят, другие лечат, усиливают союзника или ослабляют врага.</p><a href="/magiya/">Заклинания</a><a href="/items/#staff">Посохи</a><a href="/items/#robe">Мантии</a></div></article>
+  </div>
+  <p class="sub vet">«Мир Арены» — самостоятельная игра в духе классической браузерной «Арены» 2006 года. Если ты играл тогда, многое узнаешь: вид сверху, «Башню», рудники и первого волчонка у ворот.</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;counter-reset:s}
+.step{border-radius:28px;padding:28px;background:linear-gradient(160deg,var(--bg2),var(--bg));border:1px solid var(--line)}
+.step b{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font:800 22px Unbounded,sans-serif;margin-bottom:18px}
+.step h3{font-size:21px;font-weight:600;margin-bottom:8px}.step p{margin:0;color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">Как начать</span>
+  <h2>В игре через минуту</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Открой mirareny.ru</h3><p>В любом браузере — на компьютере или телефоне.</p></div>
+    <div class="step"><b>2</b><h3>Создай героя</h3><p>Выбери фракцию и внешность, придумай имя.</p></div>
+    <div class="step"><b>3</b><h3>Отправляйся в путь</h3><p>Восемнадцать заданий проведут тебя до 10 уровня и дадут первое снаряжение.</p></div>
+  </div>
+  <div style="margin-top:28px"><a class="btn hot" href="https://mirareny.ru/login#reg">Создать героя</a></div>
+</div></section>
+
+<style>
+.bestiary{background:var(--bg2)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 28px}
+.mcard{border-radius:28px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column}
+.mcard .pic{aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 85%,#ffffff 0,#e3ebee 45%,#c9d6db 100%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:18px 12px 14px}
+.mcard .pic img{max-width:78%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(13,26,23,.28))}
+.mcard .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
+.mcard h3{font-size:20px;font-weight:600}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.pill.r{color:var(--red2);border-color:rgba(255,90,69,.4)}
+.hp{height:8px;border-radius:4px;background:rgba(214,238,245,.1);overflow:hidden}.hp i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2))}
+.mcard .where{font-size:14px;color:var(--muted)}
+details.db{border-radius:28px;border:1px solid var(--line);background:var(--bg)}
+details.db>summary{cursor:pointer;list-style:none;padding:22px 26px;font:600 19px Unbounded,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details.db>summary::after{content:"+";font-size:28px;color:var(--red2)}details.db[open]>summary::after{content:"–"}
+.dbin{padding:0 26px 26px}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tools label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.tools input,.tools select{font:16px Manrope,sans-serif;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:800;font-size:13px;white-space:nowrap}
+th button{all:unset;cursor:pointer}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.agr{color:var(--red2);font-size:13px;font-weight:800}.calm{color:var(--muted);font-size:13px}
+.old{display:block;font-size:12px;color:var(--muted)}
+.more{all:unset;cursor:pointer;font-weight:800;color:var(--ice);font-size:14px}
+tr.loot td{background:var(--glass)}
+.lootlist{display:flex;flex-wrap:wrap;gap:6px}.lootlist span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px}.lootlist i{font-style:normal;color:var(--muted)}
+.cnt{font-size:14px;color:var(--muted);margin:6px 0}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.dbin{padding:0 14px 18px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-weight:800;font-size:13px}.stack tr.loot td{padding-inline-start:0}.stack tr.loot td::before{display:none}td.n{text-align:start}}
+</style>
+<section class="band bestiary" id="bestiary"><div class="wrap">
+  <span class="eyebrow">Бестиарий</span>
+  <h2>Знай, с кем дерёшься</h2>
+  <p class="sub" style="margin-top:14px">Уровень, здоровье, места обитания и добыча каждого монстра.</p>
+  <div class="cards" id="cards"></div>
+  <p style="margin:0 0 18px"><a class="btn" href="/mobs/">Все монстры на отдельных страницах</a> <a class="btn" href="/items/">Все предметы</a> <a class="btn" href="/locations/">Все локации</a></p>
+  <details class="db"><summary>Все монстры — поиск и фильтры</summary><div class="dbin">
+    <div class="tools">
+      <label>Поиск<input id="q" type="search" placeholder="Монстр или добыча" autocomplete="off"></label>
+      <label>Уровень<select id="lv"><option value="">Любой</option><option value="0-5">до 5</option><option value="6-10">6–10</option><option value="11-15">11–15</option><option value="16-20">16–20</option><option value="21-99">21+</option></select></label>
+      <label>Поведение<select id="ag"><option value="">Все</option><option value="1">Агрессивные</option><option value="0">Мирные</option></select></label>
+      <label>Локация<select id="loc"><option value="">Везде</option></select></label>
+    </div>
+    <div class="cnt" id="cnt"></div>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th><button data-s="n">Монстр</button></th><th class="n"><button data-s="l">Ур.</button></th><th class="n"><button data-s="h">HP</button></th><th class="n"><button data-s="x">Опыт</button></th><th>Где обитает</th><th>Добыча</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div></details>
+</div></section>
+
+<style>
+.mapw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mapimg{display:block;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .4s}
+.mapimg:hover{transform:none}.mapimg img{display:block;width:100%;height:auto}
+.mapw ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.mapw li{display:flex;gap:12px;align-items:baseline}.mapw li b{font:800 20px Unbounded,sans-serif;color:var(--ice);min-width:3.6em}
+@media(max-width:860px){.mapw{grid-template-columns:1fr}.mapimg{transform:none}}
+</style>
+<section class="band" id="map"><div class="wrap mapw">
+  <div>
+    <span class="eyebrow">Карта мира</span>
+    <h2>Вся Арена на одной карте</h2>
+    <ul>
+      <li><b>5 639</b><span>деревьев — от кедра до старого ясеня</span></li>
+      <li><b>235</b><span>рудников, от медных до кристальных</span></li>
+      <li><b>72</b><span>вида монстров с местами появления</span></li>
+    </ul>
+    <a class="btn hot" href="/map/">Открыть карту</a>
+  </div>
+  <a class="mapimg" href="/map/"><img src="/img/map-preview.jpg" loading="lazy" alt="Интерактивная карта мира игры «Мир Арены»"></a>
+</div></section>
+
+<style>
+/* поиск и инструменты */
+.sbtn{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;flex:none}.sbtn:hover{border-color:rgba(255,123,82,.6)}
+.sov{position:fixed;inset:0;z-index:100;background:rgba(5,12,10,.72);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}.sov[hidden]{display:none}
+.sbox{width:min(640px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;font:16px/1.5 Manrope,Arial,sans-serif;color:var(--ink)}
+.srow{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line)}.srow input{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px Manrope,sans-serif;padding:0 16px}
+.sx{border:1px solid var(--line);background:var(--glass);color:var(--muted);border-radius:12px;padding:0 12px;font:700 13px Manrope,sans-serif;cursor:pointer}
+.sres{max-height:60vh;overflow:auto;padding:8px}.sres p{margin:10px 12px}
+.sres a{display:grid;grid-template-columns:88px 1fr;gap:0 12px;padding:10px 12px;border-radius:14px;text-decoration:none;color:var(--ink)}.sres a:hover,.sres a:focus{background:var(--glass);outline:none}
+.sres i{font-style:normal;font-size:12px;font-weight:800;color:var(--red2);grid-row:span 2;align-self:center}.sres b{font-weight:800}.sres span{color:var(--muted);font-size:14px}
+.sbtn{color:#eef6f4}
+.tools3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.tcard{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:26px;background:linear-gradient(160deg,#16302a,#11221e);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.tcard:hover{transform:translateY(-4px);border-color:rgba(255,123,82,.55)}
+.tcard .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,90,69,.14);color:var(--red2)}
+.tcard b{font:600 21px Unbounded,sans-serif}.tcard span{color:var(--muted);font-size:16px}.tcard i{font-style:normal;font-weight:800;color:var(--red2);margin-top:auto}
+.tsearch{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:0 22px;min-height:60px;border-radius:999px;border:1px solid var(--line);background:rgba(214,238,245,.05);color:var(--muted);font:600 17px Manrope,sans-serif;cursor:text;text-align:left}
+.tsearch kbd{margin-left:auto;font:700 13px Manrope,sans-serif;border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+@media(max-width:860px){.tools3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tools"><div class="wrap">
+  <span class="eyebrow">Полезное</span>
+  <h2>Быстрые ответы для игроков</h2>
+  <p class="sub">Где выбить нужный предмет, на ком качаться и кто из монстров выгоднее — без долгих поисков.</p>
+  <button class="tsearch" type="button" data-search><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Найти монстра, локацию или предмет<kbd>/</kbd></button>
+  <div class="tools3">
+    <a class="tcard" href="/gde-dobyt/"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Где добыть?</b><span>С каких монстров падает предмет и с каким шансом. Деревья и рудники — тоже.</span><i>Найти предмет →</i></a>
+    <a class="tcard" href="/kogo-bit/"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Кого бить на моём уровне</b><span>Укажи уровень — покажем монстров, которые дают больше всего опыта за удар.</span><i>Подобрать →</i></a>
+    <a class="tcard" href="/sravnenie/"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V10M12 20V4M18 20v-6"/></svg></span><b>Сравнение монстров</b><span>До трёх монстров рядом: здоровье, опыт, места обитания и добыча.</span><i>Сравнить →</i></a>
+    <a class="tcard" href="/kalkulyator/"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span><b>Калькулятор крафта</b><span>Сколько руды, брёвен и шкур нужно на вещь и какие навыки понадобятся.</span><i>Посчитать →</i></a>
+    <a class="tcard" href="/magiya/"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.500 15.500 18 18M18 6l-2.500 2.500M8.500 15.500 6 18"/></svg></span><b>Заклинания</b><span>Все школы магии: уровень, мана, время чтения и действие.</span><i>Открыть →</i></a>
+    <a class="tcard" href="/umeniya/"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg></span><b>Навыки и «Башня»</b><span>Что даёт каждый навык, как он растёт и сколько их можно поднять.</span><i>Разобраться →</i></a>
+  </div>
+</div></section>
+<style>
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.post{border-radius:24px;padding:24px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.post time{font-size:14px;color:var(--muted)}.post h3{font-size:19px;font-weight:600}.post h3 a{color:inherit;text-decoration:none}.post h3 a:hover{color:var(--red2)}a.note{text-decoration:none;font-weight:700;font-size:15px;color:var(--ice)}a.note:hover{color:var(--red2)}.post p{margin:0;color:var(--muted)}
+.news{align-items:start}
+.post ul{margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.post li::marker{color:var(--red2)}
+.post details summary{cursor:pointer;color:var(--red2);font-weight:600;list-style:none;margin-top:4px}
+.post details summary::-webkit-details-marker{display:none}
+.post details[open] summary{margin-bottom:4px}
+.post details ul{margin-top:4px}
+.post .k{align-self:flex-start;font-size:13px;font-weight:800;color:var(--red2)}
+.post .disc{align-self:flex-start;margin-top:4px;font-weight:700;font-size:15px;color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(214,238,245,.35)}.post .disc:hover{color:var(--red2);border-color:var(--red2)}
+.nhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.news{grid-template-columns:1fr}}
+</style>
+<section class="band" id="news" style="padding-top:0"><div class="wrap">
+  <div class="nhead"><div><span class="eyebrow">Новости</span><h2>Что нового</h2></div><a class="note" href="/news/">Все новости →</a></div>
+  <div class="news" id="newsList"></div>
+</div></section>
+
+
+<style>
+.final{position:relative;overflow:hidden;border-radius:36px;margin:0 max(5vw,16px) clamp(56px,8vw,110px);padding:clamp(40px,7vw,90px) clamp(24px,5vw,72px);color:#eef6f4;isolation:isolate;max-width:1240px}
+@media(min-width:1340px){.final{margin-inline:auto}}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(13,26,23,.95) 30%,rgba(13,26,23,.4))}
+.final h2{max-width:14ch}.final p{color:#d3e4e0;max-width:30em;margin:16px 0 28px}
+.final .btn{min-height:58px;font-size:17px;padding:0 34px}
+</style>
+<section class="final">
+  <img src="/img/night.webp" alt="">
+  <h2>Ворота открыты</h2>
+  <p>Бесплатно, без скачивания, с компьютера и телефона.</p>
+  <a class="btn hot" href="https://mirareny.ru/login#reg">Играть бесплатно</a>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--muted);font-size:14px}
+.foot .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}.foot .wrap>span{max-width:46em}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+<footer class="foot"><div class="wrap">
+  <span>Справочник игроков браузерной игры «Мир Арены». Данные взяты из самой игры. Сайт игры — <a href="https://mirareny.ru/">mirareny.ru</a>. Справочник использует Яндекс Метрику для подсчёта посещений.</span>
+  <nav><a href="/mobs/">Монстры</a><a href="/items/">Предметы</a><a href="/locations/">Локации</a><a href="/map/">Карта</a><a href="/magiya/">Магия</a><a href="/tools/">Инструменты</a><a href="https://forum.arena2d-fans.ru/">Форум</a><a href="/news/">Новости</a></nav>
+</div></footer>
+
+<script>
+{
+const MOBS=[{"n":"Городская Мышь","l":0,"a":0,"h":80,"x":150,"p":["Город Серебряного Камня","Рамблерсити","ОнРу сити","Город Белого камня","Город Светлых","Город Темных","Замок Нулу Кадар","Замок Нор Лаед","Вилла Гохи"],"d":[["стандартный меч","1",0.05],["сырое мясо","1",6],["золотые монеты","1",100],["шкура крысы","1",12],["рецепт: штаны странника","1",0.1],["рецепт: длинная накидка","1",0.1],["кости крысы","1",0.2],["коготь крысы","1",0.2],["пила для кедра","1",0.1],["скребок для шкуры крысы","1",0.1],["бронзовый топор","1",0.01]],"s":"gorodskaya-mysh"},{"n":"Сельская Мышь","l":0,"a":0,"h":70,"x":120,"p":["Город Темных","Город Белого камня","Рамблерсити","Междуречье","Замок Нулу Кадар","Город Серебряного Камня","Железные пески","Город Светлых","Замок Нор Лаед","ОнРу сити"],"d":[["шкура крысы","1",6],["кости крысы","1",0.1],["сырое мясо","1",5],["золотые монеты","1",100],["коготь крысы","1",0.1],["рецепт: длинная накидка","1",0.1],["скребок для шкуры крысы","1",0.1],["пила для кедра","1",0.1],["тигель для меди","1",0.1],["стандартный меч","1",0.05]],"s":"selskaya-mysh"},{"n":"Мышь Полевка","l":1,"a":0,"h":95,"x":180,"p":["Рамблерсити","Вилла Гохи","ОнРу сити","Замок Нор Лаед","Междуречье","Город Серебряного Камня","Заповедник гоблинов","Город Белого камня","Остров минотавров"],"d":[["стандартный меч","1",0.1],["сырое мясо","1",7],["золотые монеты","1",100],["кожаный шлем","1",0.01],["тигель для меди","1",0.1],["шкура крысы","1",20],["рецепт: широкий меч","1",0.1],["рецепт: куртка странника","1",0.1],["кости крысы","1",0.4],["коготь крысы","1",0.4],["скребок для шкуры крысы","1",0.1],["рецепт: мантия путника","1",0.1],["рецепт: пояс путника","1",0.1],["рецепт: деревянный лук","1",0.1],["рецепт: посох путника","1",0.1]],"s":"mysh-polevka"},{"n":"Могучий Мышонок","l":2,"a":0,"h":95,"x":210,"p":["Замок Нор Лаед","ОнРу сити","Междуречье","Рамблерсити","Вилла Гохи","Город Серебряного Камня","Замок Нулу Кадар","Город Темных","Заповедник гоблинов","Остров минотавров"],"d":[["стандартный меч","1",0.1],["сырое мясо","1",8],["золотые монеты","1",100],["кожаные ботинки","1",0.01],["шкура крысы","1",24],["рецепт: широкий меч","1",0.1],["рецепт: деревянный малый щит","1",0.1],["рецепт: кожаный шлем","1",0.1],["рецепт: кожаные ботинки","1",0.1],["кости крысы","1",0.8],["коготь крысы","1",0.8],["рецепт: амулет путника","1",0.1],["рецепт: деревянный лук","1",0.1]],"s":"moguchiy-myshonok"},{"n":"Волчонок","l":3,"a":0,"h":80,"x":240,"p":["Вилла Гохи","Рамблерсити","Железные пески","Город Белого камня","Город Серебряного Камня","ОнРу сити","Заповедник гоблинов"],"d":[["стандартный меч","1",0.3],["сырое мясо","1",5],["золотые монеты","1",100],["тигель для меди","1",0.1],["рецепт: стандартный меч","1",0.1],["шкура волка","1",6],["рецепт: штаны странника","1",0.1],["кости волка","1",0.1],["коготь волка","1",0.1],["пила для кедра","1",0.1],["кирка для добычи оловянной руды","1",0.01],["рецепт: мантия путника","1",0.1],["рецепт: пояс путника","1",0.1],["рецепт: амулет путника","1",0.1],["рецепт: кольцо путника","1",0.1],["рецепт: короткий лук","1",0.1]],"s":"volchonok"},{"n":"Молодой Волк","l":4,"a":0,"h":70,"x":270,"p":["Вилла Гохи","Рамблерсити","ОнРу сити","Железные пески","Город Серебряного Камня","Последний Оплот","КафеМакс","Заповедник гоблинов","Замок Маген","Затерянный Остров"],"d":[["стандартный меч","1",0.4],["сырое мясо","1",6],["золотые монеты","1",100],["штаны странника","1",0.01],["рецепт: стандартный меч","1",0.1],["шкура волка","1",12],["рецепт: широкий меч","1",0.1],["рецепт: кожаный шлем","1",0.1],["рецепт: кожаные ботинки","1",0.1],["кости волка","1",0.3],["коготь волка","1",0.3],["рецепт: кольцо путника","1",0.1],["рецепт: короткий лук","1",0.1]],"s":"molodoy-volk"},{"n":"Молодой Призрак","l":5,"a":0,"h":95,"x":300,"p":["Замок Нор Лаед","Вилла Гохи","Заповедник гоблинов","Последний Оплот","Затерянный Остров","ОнРу сити","Город Светлых"],"d":[["стандартный меч","1",0.5],["золотые монеты","1",100],["куртка странника","1",0.01],["рецепт: стандартный меч","1",0.1],["рецепт: деревянный малый щит","1",0.1],["рецепт: кожаные ботинки","1",0.1],["скребок для шкуры крысы","1",0.1],["рецепт: пояс ученика","1",0.1],["рецепт: кольцо ученика","1",0.1],["рецепт: посох путника","1",0.1]],"s":"molodoy-prizrak"},{"n":"Морской Волк","l":5,"a":0,"h":131,"x":300,"p":["Вилла Гохи","КафеМакс","ОнРу сити","Город Серебряного Камня","Рамблерсити","Железные пески","Заповедник гоблинов","Последний Оплот"],"d":[["стандартный меч","1",0.5],["сырое мясо","1",8],["золотые монеты","2–4",100],["малый медный шлем","1",0.01],["шкура волка","1",20],["кости волка","1",1.2],["коготь волка","1",1.2],["рецепт: армированные штаны","1",0.1],["рецепт: малый медный шлем","1",0.1],["рецепт: починки медной брони","1",0.1],["улучшенный скребок для шкуры крысы","1",0.1],["рецепт: мантия ученика","1",0.1],["рецепт: амулет ученика","1",0.1],["рецепт: охотничий лук","1",0.1],["рецепт: посох ученика","1",0.1]],"s":"morskoy-volk"},{"n":"Ужасная Крыса","l":5,"a":1,"h":112,"x":300,"p":["Вилла Гохи","Междуречье","Город Серебряного Камня","Город Белого камня","Последний Оплот","Рамблерсити","Железные пески","Замок Нор Лаед","Волчьи луга","Город Темных","Каменные Сады","Замок Нулу Кадар","Затерянный Остров"],"d":[["стандартный меч","1",0.5],["деревянный малый щит","1",0.01],["сырое мясо","1",10],["золотые монеты","1",100],["рецепт: стандартный меч","1",0.1],["шкура крысы","1",30],["рецепт: кожаный шлем","1",0.1],["рецепт: кожаные ботинки","1",0.1],["рецепт: штаны странника","1",0.1],["кости крысы","1",1.2],["коготь крысы","1",1.2],["рецепт: амулет ученика","1",0.1],["рецепт: охотничий лук","1",0.1],["рецепт: посох ученика","1",0.1],["рецепт: меч тьмы","1",0.1]],"s":"uzhasnaya-krysa"},{"n":"Матерый Волк","l":6,"a":1,"h":151,"x":330,"p":["ОнРу сити","Вилла Гохи","Город Серебряного Камня","Железные пески","Рамблерсити","КафеМакс","Чертов лес","Волчьи луга","Замок Маген","Замок Нулу Кадар","Волчья тропа","Затерянный Остров","Парк","Рыбацкий поселок"],"d":[["сырое мясо","1",9],["золотые монеты","3–5",100],["армированные штаны","1",0.01],["шкура волка","1",24],["кости волка","1",1.5],["коготь волка","1",1.5],["рецепт: починки медного оружия","1",0.1],["рецепт: кожаные сапоги","1",0.1],["рецепт: короткая накидка","1",0.1],["рецепт: пластинчатая броня","1",0.1],["рецепт: кольцо надежды","1",0.1],["рецепт: длинный лук","1",0.1]],"s":"materyy-volk"},{"n":"Пригородная крыса","l":6,"a":1,"h":131,"x":330,"p":["Междуречье","Город Темных","Город Серебряного Камня","Город Белого камня","Вилла Гохи","Остров минотавров","ОнРу сити","Замок Нулу Кадар","Каменные Сады","Волчьи луга","Заповедник гоблинов","Волчья тропа","Рамблерсити"],"d":[["широкий меч","1",0.01],["сырое мясо","1",12],["золотые монеты","1–3",100],["шкура крысы","1",40],["кости крысы","1",2.2],["коготь крысы","1",2.2],["рецепт: меч воина","1",0.1],["рецепт: большой деревянный щит","1",0.1],["улучшенный тигель для меди","1",0.1],["улучшенная пила для кедра","1",0.1],["рецепт: мантия ученика","1",0.1],["рецепт: пояс ученика","1",0.1],["рецепт: кольцо ученика","1",0.1],["рецепт: длинный лук","1",0.1]],"s":"prigorodnaya-krysa"},{"n":"Серый Волк","l":7,"a":1,"h":173,"x":360,"p":["ОнРу сити","Железные пески","Последний Оплот","Вилла Гохи","Рыбацкий поселок","Волчья тропа","Замок Маген","Чертов лес","Волчьи луга","Парк","КафеМакс","Город Падших Ангелов","Замок Нулу Кадар","Заповедник гоблинов"],"d":[["сырое мясо","1",10],["золотые монеты","5–6",100],["шкура волка","1",30],["кости волка","1",1.8],["коготь волка","1",1.8],["скребок для шкуры волка","1",0.1],["кирка для добычи титановой руды","1",0.01],["тигель для бронзы","1",0.1],["рецепт: меч солнца","1",0.1],["рецепт: медный шлем","1",0.1],["рецепт: мантия надежды","1",0.1],["рецепт: пояс надежды","1",0.1],["рецепт: амулет надежды","1",0.1],["рецепт: композитный лук","1",0.1],["рецепт: посох надежды","1",0.1]],"s":"seryy-volk"},{"n":"Степной Волк","l":7,"a":1,"h":219,"x":360,"p":["ОнРу сити","Вилла Гохи","Город Серебряного Камня","Волчья тропа","Парк","Замок Маген","Рыбацкий поселок","Озеро грез","Последний Оплот","Рамблерсити","Затерянный Остров","Остров минотавров"],"d":[["сырое мясо","1",12],["золотые монеты","7–8",100],["сапоги искателя","1",0.01],["шкура волка","1",36],["кости волка","1",2.3],["коготь волка","1",2.3],["пила для сосны","1",0.1],["рецепт: медный шлем","1",0.1],["рецепт: жакет серого льна","1",0.1],["рецепт: щит варвара","1",0.1],["рецепт: мантия надежды","1",0.1],["рецепт: амулет надежды","1",0.1],["рецепт: кольцо надежды","1",0.1],["рецепт: посох надежды","1",0.1]],"s":"stepnoy-volk"},{"n":"Гигантская Крыса","l":8,"a":1,"h":270,"x":390,"p":["Город Серебряного Камня","ОнРу сити","Волчьи луга"],"d":[["сырое мясо","1",15],["золотые монеты","5–6",100],["меч солнца","1",0.01],["шкура крысы","1",50],["кости крысы","1",3.9],["коготь крысы","1",3.9],["тигель для бронзы","1",0.1],["рецепт: боевые штаны","1",0.1],["рецепт: сапоги искателя","1",0.1],["рецепт: жакет серого льна","1",0.1],["рецепт: пояс надежды","1",0.1],["рецепт: амулет силы","1",0.1],["рецепт: композитный лук","1",0.1]],"s":"gigantskaya-krysa"},{"n":"Вожак Волков","l":9,"a":1,"h":270,"x":420,"p":["Вилла Гохи","ОнРу сити","Волчья тропа","Город Падших Ангелов","Затерянный Остров","Плодородная Река"],"d":[["сырое мясо","1",13],["золотые монеты","10–11",100],["меч тьмы","1",0.01],["шкура волка","1",40],["кости волка","1",2.8],["коготь волка","1",2.8],["рецепт: сапоги искателя","1",0.1],["рецепт: солнечный плащ","1",0.1],["рецепт: малый бронзовый шлем","1",0.1],["улучшенная пила для сосны","1",0.1],["рецепт: мантия силы","1",0.1],["рецепт: пояс силы","1",0.1],["рецепт: кольцо силы","1",0.1],["рецепт: посох силы","1",0.1]],"s":"vozhak-volkov"},{"n":"Молодой медведь","l":10,"a":0,"h":270,"x":450,"p":["Лесное Капище","Вилла Гохи","Плодородная Река","Город Серебряного Камня","Заповедник гоблинов","Храм бракосочетаний","Волчьи луга"],"d":[["сырое мясо","1",11],["золотые монеты","4–6",100],["шкура медведя","1",6.6],["коготь медведя","1",1.1],["кости медведя","1",1.1],["скребок для шкуры волка","1",0.1],["титановый топор","1",0.01],["пила для сосны","1",0.1],["рецепт: боевые штаны","1",0.1],["рецепт: сапоги искателя","1",0.1],["рецепт: мантия силы","1",0.1],["рецепт: пояс силы","1",0.1],["рецепт: кольцо силы","1",0.1],["рецепт: боевой лук","1",0.1],["рецепт: штаны наемника","1",0.1]],"s":"molodoy-medved"},{"n":"Речной Призрак","l":10,"a":0,"h":131,"x":450,"p":["Замок Нор Лаед","Вилла Гохи","Рынок","Рамблерсити","Железные пески","Арена","Замок Маген","Город Падших Ангелов","Озеро грез"],"d":[["золотые монеты","1–2",100],["длинная накидка","1",0.01],["рецепт: широкий меч","1",0.1],["рецепт: деревянный малый щит","1",0.1],["рецепт: кожаный шлем","1",0.1],["рецепт: куртка странника","1",0.1],["рецепт: амулет силы","1",0.1],["рецепт: боевой лук","1",0.1],["рецепт: лесной доспех","1",0.1]],"s":"rechnoy-prizrak"},{"n":"Бурый медведь","l":11,"a":1,"h":379,"x":480,"p":["Лесное Капище","Город Светлых","Каменные Сады","Вилла Гохи","Затерянный Остров","Заповедник гоблинов","Волчья тропа"],"d":[["сырое мясо","1",18],["золотые монеты","10–14",100],["малый бронзовый шлем","1",0.01],["шкура медведя","1",10.8],["коготь медведя","1",1.8],["кости медведя","1",1.8],["рецепт: меч тьмы","1",0.1],["рецепт: починки бронзового оружия","1",0.1],["рецепт: тяжелые сапоги","1",0.1],["улучшенный тигель для бронзы","1",0.1],["рецепт: небесный пояс","1",0.1],["рецепт: небесный амулет","1",0.1],["рецепт: посох силы","1",0.1],["рецепт: железные штаны","1",0.1]],"s":"buryy-medved"},{"n":"Юный Минотавр","l":11,"a":0,"h":270,"x":480,"p":["Остров минотавров","Вилла Гохи","Заповедник гоблинов","Волчья тропа"],"d":[["сырое мясо","1",18],["золотые монеты","2–6",100],["малый бронзовый шлем","1",0.01],["рецепт: меч тьмы","1",0.1],["рецепт: починки бронзового оружия","1",0.1],["рецепт: тяжелые сапоги","1",0.1],["улучшенный тигель для бронзы","1",0.1],["рецепт: небесный пояс","1",0.1],["рецепт: небесное кольцо","1",0.1],["рецепт: небесный посох","1",0.1],["рецепт: сапоги воина","1",0.1]],"s":"yunyy-minotavr"},{"n":"Белый медведь","l":12,"a":0,"h":351,"x":510,"p":["Лесное Капище","Волчьи луга","Вилла Гохи","Каменные Сады","Город Светлых","Волчья тропа"],"d":[["сырое мясо","1",12],["золотые монеты","5–7",100],["медный шлем","1",0.01],["шкура медведя","1",7.2],["коготь медведя","1",1.2],["кости медведя","1",1.2],["рецепт: меч солнца","1",0.1],["рецепт: боевые штаны","1",0.1],["рецепт: накидка кровожадности","1",0.1],["рецепт: медный шлем","1",0.1],["рецепт: военный лук","1",0.1],["рецепт: посох монаха","1",0.1],["рецепт: броня воина","1",0.1]],"s":"belyy-medved"},{"n":"Древесный Гоблин","l":12,"a":0,"h":151,"x":510,"p":["Город Темных","Вилла Гохи","Остров Оборотней","Замок Моран","Остров минотавров","Затерянный Остров"],"d":[["сырое мясо","1",5],["золотые монеты","4–5",100],["короткая накидка","1",0.01],["шкура гоблина","1",3.6],["кости гоблина","1",0.6],["коготь гоблина","1",0.6],["рецепт: меч воина","1",0.1],["рецепт: большой деревянный щит","1",0.1],["улучшенный тигель для меди","1",0.1],["улучшенная пила для кедра","1",0.1],["рецепт: небесная мантия","1",0.1],["рецепт: пояс монаха","1",0.1],["рецепт: небесное кольцо","1",0.1],["рецепт: военный лук","1",0.1],["рецепт: громовержец","1",0.1],["рецепт: плащ земли","1",0.1]],"s":"drevesnyy-goblin"},{"n":"Призрак Шпион","l":12,"a":0,"h":173,"x":510,"p":["Замок Нор Лаед","Железные пески","Вилла Гохи","Лесное Капище","Озеро грез","Рамблерсити","Заповедник гоблинов","Чертов лес","Замок Маген","Город Падших Ангелов","Арена","Плодородная Река"],"d":[["стандартный меч","1",0.05],["золотые монеты","1–2",100],["рецепт: кожаные ботинки","1",0.1],["рецепт: куртка странника","1",0.1],["рецепт: длинная накидка","1",0.1],["скребок для шкуры крысы","1",0.1],["рецепт: небесный амулет","1",0.1],["рецепт: кольцо монаха","1",0.1],["рецепт: небесный посох","1",0.1],["рецепт: бронзовый шлем","1",0.1],["рецепт: мантия монаха","1",0.1]],"s":"prizrak-shpion"},{"n":"Молодой Призрак Замка","l":13,"a":0,"h":244,"x":540,"p":["Плодородная Река","Замок Нор Лаед","Железные пески","Чертов лес","Озеро грез","Город Падших Ангелов"],"d":[["золотые монеты","2–4",100],["пластинчатая броня","1",0.01],["рецепт: починки медного оружия","1",0.1],["рецепт: кожаные сапоги","1",0.1],["рецепт: короткая накидка","1",0.1],["рецепт: пластинчатая броня","1",0.1],["рецепт: амулет монаха","1",0.1],["рецепт: длинный эльфийский лук","1",0.1],["рецепт: посох монаха","1",0.1],["рецепт: элитный меч","1",0.1]],"s":"molodoy-prizrak-zamka"},{"n":"Черный медведь","l":13,"a":1,"h":379,"x":540,"p":["Город Светлых","Лесное Капище","Вилла Гохи","Заповедник гоблинов","Каменные Сады","Волчья тропа"],"d":[["сырое мясо","1",22],["золотые монеты","15–17",100],["штаны наемника","1",0.01],["шкура медведя","1",13.2],["коготь медведя","1",2.2],["кости медведя","1",2.2],["рецепт: меч тьмы","1",0.1],["рецепт: тяжелые сапоги","1",0.1],["рецепт: щит рыцаря","1",0.1],["улучшенный тигель для бронзы","1",0.1],["рецепт: пояс монаха","1",0.1],["рецепт: амулет монаха","1",0.1],["рецепт: длинный эльфийский лук","1",0.1],["рецепт: лесные боты","1",0.1]],"s":"chernyy-medved"},{"n":"Минотавр","l":14,"a":1,"h":408,"x":570,"p":["Остров минотавров","Вилла Гохи","Волчья тропа"],"d":[["золотые монеты","3–5",100],["кожаные сапоги","1",0.01],["рецепт: армированные штаны","1",0.1],["рецепт: малый медный шлем","1",0.1],["рецепт: починки медной брони","1",0.1],["улучшенный скребок для шкуры крысы","1",0.1],["рецепт: астральный пояс","1",0.1],["рецепт: астральное кольцо","1",0.1],["рецепт: осадный лук","1",0.1]],"s":"minotavr"},{"n":"Призрак Замка","l":14,"a":1,"h":270,"x":570,"p":["Замок Нор Лаед","Лесное Капище","Храм бракосочетаний","Чертов лес","Озеро грез"],"d":[["золотые монеты","3–5",100],["кожаные сапоги","1",0.01],["рецепт: армированные штаны","1",0.1],["рецепт: малый медный шлем","1",0.1],["рецепт: починки медной брони","1",0.1],["улучшенный скребок для шкуры крысы","1",0.1],["рецепт: астральный пояс","1",0.1],["рецепт: кольцо монаха","1",0.1],["рецепт: осадный лук","1",0.1],["рецепт: плащ заката","1",0.1]],"s":"prizrak-zamka"},{"n":"Матерый медведь","l":15,"a":1,"h":498,"x":600,"p":["Каменные Сады","Город Светлых","Вилла Гохи"],"d":[["сырое мясо","1",30],["золотые монеты","27–30",100],["шкура медведя","1",18],["коготь медведя","1",3],["кости медведя","1",3],["тигель для железа","1",0.05],["рецепт: меч тьмы","1",0.1],["рецепт: меч заката","1",0.05],["рецепт: штаны воина","1",0.1],["рецепт: малый железный шлем","1",0.1],["рецепт: лесной доспех","1",0.1],["рецепт: броня воина","1",0.1],["рецепт: тяжелая куртка эльфов","1",0.1],["улучшенный тигель для железа","1",0.1],["рецепт: панцирь варвара","1",0.1]],"s":"materyy-medved"},{"n":"Юное Привидение","l":15,"a":1,"h":408,"x":600,"p":["Замок Нор Лаед","Лесное Капище","Город Темных","Храм бракосочетаний","Рамблерсити"],"d":[["золотые монеты","6–8",100],["жакет серого льна","1",0.01],["рецепт: меч солнца","1",0.1],["рецепт: сапоги искателя","1",0.1],["рецепт: жакет серого льна","1",0.1],["рецепт: щит варвара","1",0.1],["рецепт: астральный амулет","1",0.1],["рецепт: астральный посох","1",0.1],["рецепт: железный шлем","1",0.1],["рецепт: небесный плащ","1",0.1]],"s":"yunoe-prividenie"},{"n":"Лесной Гоблин","l":16,"a":0,"h":270,"x":630,"p":["Замок Моран","Остров минотавров","Город Темных","Вилла Гохи","Остров Оборотней"],"d":[["сырое мясо","1",6],["золотые монеты","7–8",100],["боевые штаны","1",0.01],["шкура гоблина","1",6],["кости гоблина","1",1],["коготь гоблина","1",1],["рецепт: сапоги искателя","1",0.1],["рецепт: накидка кровожадности","1",0.1],["рецепт: медный шлем","1",0.1],["рецепт: починки бронзовой брони","1",0.1],["рецепт: астральное кольцо","1",0.1],["рецепт: великий лук","1",0.1],["рецепт: меч стража","1",0.1],["рецепт: эльфийские сапоги","1",0.1]],"s":"lesnoy-goblin"},{"n":"Медный голем","l":16,"a":0,"h":561,"x":630,"p":["Каменные Сады"],"d":[["медная руда","1",10],["золотые монеты","3–5",100],["рецепт: небесная мантия","1",0.1],["рецепт: мантия монаха","1",0.1],["рецепт: астральная мантия","1",0.1],["рецепт: астральный амулет","1",0.1],["рецепт: великий лук","1",0.1],["рецепт: астральный посох","1",0.1],["рецепт: штаны жестокости","1",0.1]],"s":"mednyy-golem"},{"n":"Минотавр разведчик","l":18,"a":1,"h":561,"x":690,"p":["Остров минотавров","Вилла Гохи","Волчья тропа"],"d":[["сырое мясо","1",14],["золотые монеты","7–9",100],["рецепт: сапоги искателя","1",0.1],["рецепт: солнечный плащ","1",0.1],["рецепт: щит варвара","1",0.1],["улучшенная пила для сосны","1",0.1],["рецепт: амулет мага","1",0.1],["рецепт: кольцо мага","1",0.1],["рецепт: посох мага","1",0.1],["рецепт: шлем стража","1",0.1]],"s":"minotavr-razvedchik"},{"n":"Молодой ящер","l":18,"a":0,"h":593,"x":690,"p":["Остров минотавров","Вилла Гохи","Храм бракосочетаний","Междуречье"],"d":[["сырое мясо","1",14],["золотые монеты","7–9",100],["рецепт: сапоги искателя","1",0.1],["рецепт: солнечный плащ","1",0.1],["рецепт: щит варвара","1",0.1],["улучшенная пила для сосны","1",0.1],["рецепт: пояс мага","1",0.1],["рецепт: кольцо мага","1",0.1],["рецепт: кристальный лук","1",0.1],["рецепт: щит малкольма","1",0.1],["рецепт: плащ стража","1",0.1]],"s":"molodoy-yascher"},{"n":"Привидение","l":18,"a":1,"h":693,"x":690,"p":["Лесное Капище","Замок Нор Лаед","Рамблерсити","Храм бракосочетаний","Каменные Сады"],"d":[["золотые монеты","8–10",100],["рецепт: мантия монаха","1",0.1],["рецепт: мантия мага","1",0.1],["рецепт: пояс мага","1",0.1],["рецепт: амулет мага","1",0.1],["рецепт: янтарный амулет","1",0.1],["рецепт: кристальный лук","1",0.1]],"s":"prividenie"},{"n":"Бронзовый голем","l":19,"a":1,"h":727,"x":720,"p":["Каменные Сады"],"d":[["золотые монеты","10–13",100],["меч заката","1",0.01],["оловянная руда","1",10],["рецепт: астральная мантия","1",0.1],["рецепт: мантия мага","1",0.1],["рецепт: янтарная мантия","1",0.1],["рецепт: янтарный амулет","1",0.1],["рецепт: янтарное кольцо","1",0.1],["рецепт: посох мага","1",0.1],["рецепт: броня стража","1",0.1]],"s":"bronzovyy-golem"},{"n":"Зеленый ящер","l":19,"a":0,"h":693,"x":720,"p":["Остров минотавров","Храм бракосочетаний"],"d":[["сырое мясо","1",16.29],["золотые монеты","9–12",100],["рецепт: штаны наемника","1",0.1],["рецепт: малый бронзовый шлем","1",0.1],["рецепт: жакет серого льна","1",0.1],["улучшенный скребок для шкуры волка","1",0.1],["рецепт: янтарный пояс","1",0.1],["рецепт: алмазный амулет","1",0.1],["рецепт: древний рунный лук","1",0.1],["рецепт: штаны стража","1",0.1]],"s":"zelenyy-yascher"},{"n":"Речной Гоблин","l":19,"a":0,"h":408,"x":720,"p":["Замок Моран","Остров Оборотней","Вилла Гохи","Остров минотавров","Город Темных","Заповедник гоблинов"],"d":[["большой деревянный щит","1",0.01],["сырое мясо","1",7],["золотые монеты","9–11",100],["шкура гоблина","1",7.2],["кости гоблина","1",1.2],["коготь гоблина","1",1.2],["пила для сосны","1",0.1],["тигель для бронзы","1",0.1],["рецепт: накидка кровожадности","1",0.1],["рецепт: починки бронзовой брони","1",0.1],["рецепт: янтарная мантия","1",0.1],["рецепт: янтарный пояс","1",0.1],["рецепт: алмазный амулет","1",0.1],["рецепт: древний рунный лук","1",0.1],["рецепт: янтарный посох","1",0.1],["рецепт: зубастый меч","1",0.1],["рецепт: сапоги стража","1",0.1]],"s":"rechnoy-goblin"},{"n":"Старый Призрак","l":19,"a":1,"h":1049,"x":720,"p":["Лесное Капище","Храм бракосочетаний","Рамблерсити"],"d":[["золотые монеты","12–15",100],["накидка кровожадности","1",0.01],["лесной доспех","1",0.01],["скребок для шкуры волка","1",0.1],["рецепт: сапоги искателя","1",0.1],["рецепт: накидка кровожадности","1",0.1],["рецепт: солнечный плащ","1",0.1],["рецепт: малый бронзовый шлем","1",0.1],["рецепт: жакет серого льна","1",0.1],["рецепт: починки бронзовой брони","1",0.1],["улучшенный скребок для шкуры волка","1",0.1],["рецепт: янтарный посох","1",0.1]],"s":"staryy-prizrak"},{"n":"Древний Призрак","l":20,"a":1,"h":1480,"x":750,"p":["Город Серебряного Камня","Замок Моран"],"d":[["золотые монеты","20–22",100],["скребок для шкуры медведя","1",0.05],["пила для бука","1",0.05],["рецепт: починки бронзового оружия","1",0.1],["рецепт: починки титанового оружия","1",0.1],["рецепт: сапоги воина","1",0.1],["рецепт: лесные боты","1",0.1],["рецепт: плащ заката","1",0.1],["улучшенная пила для бука","1",0.1],["улучшенная пила для сосны","1",0.1],["рецепт: призрачный лук","1",0.1]],"s":"drevniy-prizrak"},{"n":"Ящер","l":20,"a":1,"h":796,"x":750,"p":["Храм бракосочетаний","Замок Маген","Остров минотавров","Рамблерсити","Замок Моран"],"d":[["сырое мясо","1",18.86],["золотые монеты","12–15",100],["рецепт: починки бронзового оружия","1",0.1],["рецепт: медный шлем","1",0.1],["рецепт: починки бронзовой брони","1",0.1],["улучшенный тигель для бронзы","1",0.1],["рецепт: алмазный пояс","1",0.1],["рецепт: янтарное кольцо","1",0.1],["рецепт: призрачный лук","1",0.1],["рецепт: щит равновесия","1",0.1],["рецепт: сапоги рыцаря","1",0.1]],"s":"yascher"},{"n":"Дьявольский ящер","l":21,"a":1,"h":902,"x":780,"p":["Остров минотавров","Замок Моран","Храм бракосочетаний"],"d":[["сырое мясо","1",21.71],["золотые монеты","15–19",100],["рецепт: меч тьмы","1",0.1],["рецепт: тяжелые сапоги","1",0.1],["рецепт: накидка кровожадности","1",0.1],["рецепт: щит рыцаря","1",0.1],["рецепт: рунный амулет","1",0.1],["рецепт: алмазный посох","1",0.1],["рецепт: шлем варвара","1",0.1],["рецепт: призрачный плащ","1",0.1]],"s":"dyavolskiy-yascher"},{"n":"Степной Гоблин","l":21,"a":1,"h":561,"x":780,"p":["Замок Моран","Замок Маген","Остров Оборотней","Последний Оплот","Заповедник гоблинов","Город Темных","Вилла Гохи"],"d":[["сырое мясо","1",8],["золотые монеты","18–20",100],["солнечный плащ","1",0.01],["шкура гоблина","1",9.6],["кости гоблина","1",1.6],["коготь гоблина","1",1.6],["скребок для шкуры медведя","1",0.05],["тигель для железа","1",0.05],["рецепт: громовержец","1",0.1],["рецепт: небесный плащ","1",0.1],["рецепт: бронзовый шлем","1",0.1],["рецепт: малый железный шлем","1",0.1],["рецепт: броня воина","1",0.1],["улучшенный скребок для шкуры медведя","1",0.1],["улучшенная пила для сосны","1",0.1],["рецепт: алмазное кольцо","1",0.1],["рецепт: меч дромара","1",0.1],["рецепт: куртка земли","1",0.1]],"s":"stepnoy-goblin"},{"n":"Амазонка Разведчица","l":22,"a":1,"h":902,"x":810,"p":["Последний Оплот"],"d":[["золотые монеты","15–17",100],["тяжелые сапоги","1",0.01],["рецепт: починки бронзового оружия","1",0.1],["рецепт: тяжелые сапоги","1",0.1],["рецепт: щит рыцаря","1",0.1],["улучшенный тигель для бронзы","1",0.1],["рецепт: алмазная мантия","1",0.1],["рецепт: алмазное кольцо","1",0.1],["рецепт: алмазный посох","1",0.1]],"s":"amazonka-razvedchitsa"},{"n":"Варвар Разведчик","l":22,"a":1,"h":1241,"x":891,"p":["Последний Оплот"],"d":[["золотые монеты","20–30",100],["пила для бука","1",0.05],["рецепт: починки бронзового оружия","1",0.1],["рецепт: штаны наемника","1",0.1],["рецепт: железные штаны","1",0.05],["рецепт: сапоги воина","1",0.1],["рецепт: плащ земли","1",0.1],["рецепт: плащ заката","1",0.1],["рецепт: небесный плащ","1",0.1],["рецепт: починки железной брони","1",0.1],["рецепт: пятый щит","1",0.1],["рецепт: штаны рыцаря","1",0.1]],"s":"varvar-razvedchik"},{"n":"Пещерный минотавр","l":22,"a":1,"h":561,"x":810,"p":["Остров минотавров"],"d":[["золотые монеты","20–30",100],["пила для бука","1",0.05],["рецепт: починки бронзового оружия","1",0.1],["рецепт: штаны наемника","1",0.1],["рецепт: железные штаны","1",0.05],["рецепт: сапоги воина","1",0.1],["рецепт: плащ земли","1",0.1],["рецепт: плащ заката","1",0.1],["рецепт: небесный плащ","1",0.1],["рецепт: починки железной брони","1",0.1]],"s":"peschernyy-minotavr"},{"n":"Железный голем","l":23,"a":1,"h":902,"x":840,"p":["Каменные Сады","Затерянный Остров","Остров пиратов"],"d":[["золотые монеты","15–21",100],["меч стража","1",0.01],["железная руда","1",1],["рецепт: щит малкольма","1",0.1],["рецепт: алмазная мантия","1",0.1],["рецепт: алмазный пояс","1",0.1],["рецепт: рунный амулет","1",0.1],["рецепт: амулет чародея","1",0.1],["рецепт: рунное кольцо","1",0.1],["рецепт: вороний коготь","1",0.1]],"s":"zheleznyy-golem"},{"n":"Сержант Гоблинов","l":23,"a":1,"h":626,"x":840,"p":["Замок Моран","Заповедник гоблинов","Последний Оплот","Остров Оборотней","Замок Маген","Храм бракосочетаний"],"d":[["сырое мясо","1",11],["золотые монеты","22–30",100],["шкура гоблина","1",12],["кости гоблина","1",2],["коготь гоблина","1",2],["рецепт: меч тьмы","1",0.1],["рецепт: меч заката","1",0.05],["рецепт: починки железного оружия","1",0.1],["рецепт: штаны наемника","1",0.1],["рецепт: железные штаны","1",0.05],["рецепт: плащ земли","1",0.1],["рецепт: лесной доспех","1",0.1],["рецепт: тяжелая куртка эльфов","1",0.1],["улучшенный тигель для железа","1",0.1]],"s":"serzhant-goblinov"},{"n":"Ящер вожак","l":23,"a":1,"h":1049,"x":840,"p":["Храм бракосочетаний"],"d":[["сырое мясо","1",28],["золотые монеты","20–32",100],["рецепт: штаны воина","1",0.1],["рецепт: небесный плащ","1",0.1],["рецепт: тяжелая куртка эльфов","1",0.1],["улучшенная пила для бука","1",0.1],["рецепт: рунный пояс","1",0.1],["рецепт: амулет чародея","1",0.1],["рецепт: рунное кольцо","1",0.1],["рецепт: рунный посох","1",0.1]],"s":"yascher-vozhak"},{"n":"Гоблин Воин","l":24,"a":1,"h":761,"x":870,"p":["Заповедник гоблинов","Замок Моран","Озеро грез","Последний Оплот","Замок Маген","Остров Оборотней"],"d":[["сырое мясо","1",10],["золотые монеты","25–35",100],["тигель для стали","1",0.1],["шкура гоблина","1",13.2],["кости гоблина","1",2.2],["коготь гоблина","1",2.2],["скребок для шкуры гоблина","1",0.1],["рецепт: элитный меч","1",0.1],["рецепт: штаны стража","1",0.1],["рецепт: железный шлем","1",0.1],["рецепт: шлем стража","1",0.1],["рецепт: панцирь варвара","1",0.1],["рецепт: починки стальной брони","1",0.1],["улучшенный тигель для стали","1",0.1],["рецепт: рунный посох","1",0.1],["рецепт: вороний коготь","1",0.1]],"s":"goblin-voin"},{"n":"Мощный Варвар","l":26,"a":1,"h":4051,"x":2170,"p":["Последний Оплот"],"d":[["золотые монеты","90–114",100],["пила для ясеня","1",0.1],["улучшенный тигель для титана","1",0.1],["улучшенная пила для ясеня","1",0.1],["рецепт: щит малкольма","1",0.1],["рецепт: щит равновесия","1",0.1],["рецепт: рунная мантия","1",0.1],["рецепт: рунный пояс","1",0.1],["рецепт: пояс чародея","1",0.1],["рецепт: амулет духа","1",0.1],["рецепт: кольцо чародея","1",0.1],["рецепт: посох чародея","1",0.1]],"s":"moschnyy-varvar"},{"n":"Варвара Батор","l":27,"a":1,"h":2119,"x":960,"p":["Последний Оплот"],"d":[["золотые монеты","90–98",100],["рецепт: меч дромара","1",0.1],["рецепт: меч безнадёжности","1",0.1],["рецепт: починки титановой брони","1",0.1],["рецепт: шлем варвара","1",0.1],["рецепт: штаны рыцаря","1",0.1],["рецепт: амулет духа","1",0.1],["рецепт: кольцо чародея","1",0.1],["рецепт: посох чародея","1",0.1]],"s":"varvara-bator"},{"n":"Гоблин Бандит","l":28,"a":1,"h":902,"x":990,"p":["Заповедник гоблинов","Замок Маген","Последний Оплот","Остров Оборотней","Замок Моран"],"d":[["сырое мясо","1",13],["золотые монеты","30–50",100],["шкура гоблина","1",15.6],["кости гоблина","1",2.6],["коготь гоблина","1",2.6],["шкатулка","1",0.1],["пила для дуба","1",0.1],["рецепт: меч стража","1",0.1],["рецепт: починки стального оружия","1",0.1],["рецепт: штаны жестокости","1",0.1],["рецепт: эльфийские сапоги","1",0.1],["рецепт: плащ стража","1",0.1],["улучшенный скребок для шкуры гоблина","1",0.1],["рецепт: пятый щит","1",0.1],["рецепт: призрачный плащ","1",0.1],["рецепт: штаны рыцаря","1",0.1]],"s":"goblin-bandit"},{"n":"Малый дефозавр","l":28,"a":1,"h":1087,"x":990,"p":["Затерянный Остров"],"d":[["сырое мясо","1",15],["золотые монеты","50–70",100],["меч Дромара","1",0.01],["улучшенный тигель для титана","1",0.01],["улучшенная пила для ясеня","1",0.01],["рецепт: пятый щит","1",0.1],["рецепт: рунная мантия","1",0.1],["рецепт: мантия чародея","1",0.1],["рецепт: мантия духов","1",0.1],["рецепт: пояс духов","1",0.1],["рецепт: амулет придворного мага","1",0.1],["рецепт: кольцо духов","1",0.1],["рецепт: сила ветра","1",0.1]],"s":"malyy-defozavr"},{"n":"Минотавр вожак","l":28,"a":1,"h":902,"x":990,"p":["Остров минотавров"],"d":[["золотые монеты","45–65",100],["жареное мясо","1",10],["тигель для стали","1",0.1],["рецепт: зубастый меч","1",0.1],["рецепт: штаны жестокости","1",0.1],["рецепт: железный шлем","1",0.1],["рецепт: панцирь варвара","1",0.1],["рецепт: починки стальной брони","1",0.1],["улучшенная пила для дуба","1",0.1],["рецепт: призрачный плащ","1",0.1],["рецепт: сапоги рыцаря","1",0.1],["рецепт: посох духов","1",0.1]],"s":"minotavr-vozhak"},{"n":"Стальной голем","l":28,"a":1,"h":1087,"x":990,"p":["Каменные Сады","Остров пиратов"],"d":[["золотые монеты","25–31",100],["меч Дромара","1",0.01],["уголь","1",1],["рецепт: куртка земли","1",0.1],["рецепт: щит равновесия","1",0.1],["рецепт: мантия чародея","1",0.1],["рецепт: мантия духов","1",0.1],["рецепт: пояс чародея","1",0.1],["рецепт: пояс духов","1",0.1],["рецепт: кольцо духов","1",0.1],["рецепт: сила ветра","1",0.1]],"s":"stalnoy-golem"},{"n":"Хитрый Варвар","l":28,"a":1,"h":2119,"x":990,"p":["Последний Оплот"],"d":[["золотые монеты","45–65",100],["тигель для стали","1",0.1],["пила для дуба","1",0.1],["рецепт: зубастый меч","1",0.1],["рецепт: штаны жестокости","1",0.1],["рецепт: железный шлем","1",0.1],["рецепт: панцирь варвара","1",0.1],["рецепт: починки стальной брони","1",0.1],["улучшенная пила для дуба","1",0.1],["рецепт: сапоги рыцаря","1",0.1],["рецепт: амулет придворного мага","1",0.1],["рецепт: посох духов","1",0.1]],"s":"hitryy-varvar"},{"n":"Вожак Гоблинов","l":30,"a":1,"h":1202,"x":1050,"p":["Заповедник гоблинов","Последний Оплот","Вилла Гохи"],"d":[["сырое мясо","1",15],["золотые монеты","50–70",100],["шкура гоблина","1",19.2],["кости гоблина","1",3.2],["коготь гоблина","1",3.2],["пила для ясеня","1",0.1],["рецепт: меч дромара","1",0.1],["улучшенный тигель для титана","1",0.1],["рецепт: куртка земли","1",0.1],["рецепт: шлем варвара","1",0.1],["рецепт: мантия придворного мага","1",0.1],["рецепт: пояс придворного мага","1",0.1],["рецепт: амулет боевого мага","1",0.1],["рецепт: посох придворного мага","1",0.1]],"s":"vozhak-goblinov"},{"n":"Дефозавр","l":32,"a":1,"h":1280,"x":1110,"p":["Затерянный Остров"],"d":[["сырое мясо","1",30],["золотые монеты","85–100",100],["меч безнадежности","1",0.01],["рецепт: меч безнадёжности","1",0.01],["рецепт: небесный потрошитель","1",0.1],["рецепт: броня равновесия","1",0.1],["рецепт: мантия согласия","1",0.1],["рецепт: амулет согласия","1",0.1],["рецепт: посох придворного мага","1",0.1]],"s":"defozavr"},{"n":"Принцесса Эльфов","l":32,"a":1,"h":5669,"x":3330,"p":["Затерянный Остров","Заповедник гоблинов"],"d":[["золотые монеты","130–177",100],["тигель для титана","1",0.1],["рецепт: починки титанового оружия","1",0.1],["рецепт: починки титановой брони","1",0.1],["рецепт: небесный потрошитель","1",0.1],["рецепт: штаны охотника","1",0.1],["рецепт: амулет боевого мага","1",0.1],["рецепт: бриллиантовый амулет","1",0.1]],"s":"printsessa-elfov"},{"n":"Титановый голем","l":32,"a":1,"h":1280,"x":1110,"p":["Каменные Сады","Остров пиратов"],"d":[["золотые монеты","35–55",100],["меч безнадежности","1",0.01],["титановая руда","1",1],["рецепт: броня равновесия","1",0.1],["рецепт: стальной шлем","1",0.1],["рецепт: мантия придворного мага","1",0.1],["рецепт: мантия согласия","1",0.1],["рецепт: амулет согласия","1",0.1],["рецепт: бриллиантовый амулет","1",0.1]],"s":"titanovyy-golem"},{"n":"Эльф Одиночка","l":33,"a":1,"h":5116,"x":3420,"p":["Заповедник гоблинов"],"d":[["золотые монеты","80–88",100],["тигель для титана","1",0.1],["рецепт: починки титанового оружия","1",0.1],["улучшенная пила для ясеня","1",0.1],["рецепт: блистающий меч","1",0.1],["рецепт: сапоги легкости","1",0.1],["рецепт: пояс согласия","1",0.1],["рецепт: кольцо согласия","1",0.1],["рецепт: орлиный рог","1",0.1]],"s":"elf-odinochka"},{"n":"Амазонка Соблазнительница","l":34,"a":1,"h":1603,"x":1170,"p":["Последний Оплот"],"d":[["золотые монеты","56–65",100],["шкатулка","1",0.1],["рецепт: меч стража","1",0.1],["рецепт: штаны стража","1",0.1],["рецепт: эльфийские сапоги","1",0.1],["рецепт: сапоги стража","1",0.1],["рецепт: плащ стража","1",0.1],["рецепт: броня стража","1",0.1],["рецепт: стальной шлем","1",0.1],["рецепт: штаны охотника","1",0.1]],"s":"amazonka-soblaznitelnitsa"},{"n":"Волк Оборотень","l":34,"a":1,"h":902,"x":1170,"p":["Остров Оборотней","Остров пиратов"],"d":[["сырое мясо","1",15],["золотые монеты","47–60",100],["плащ заката","1",0.005],["малый железный шлем","1",0.005],["тяжелая куртка эльфов","1",0.005],["штаны воина","1",0.005],["лесные боты","1",0.005],["шкура волка","1",50],["кости волка","1",4],["коготь волка","1",4],["рецепт: блистающий меч","1",0.1],["рецепт: янтарный плащ","1",0.1],["рецепт: пояс придворного мага","1",0.1],["рецепт: кольцо придворного мага","1",0.1],["рецепт: посох боевого мага","1",0.1]],"s":"volk-oboroten"},{"n":"Защитница Врат","l":34,"a":1,"h":761,"x":1170,"p":["Замок Маген"],"d":[],"s":"zaschitnitsa-vrat"},{"n":"Защитница Замка","l":34,"a":1,"h":761,"x":1170,"p":["Замок Маген"],"d":[],"s":"zaschitnitsa-zamka"},{"n":"Золотой голем","l":34,"a":1,"h":1480,"x":1170,"p":["Каменные Сады"],"d":[["золотые монеты","5000",1],["золотые монеты","45–65",100],["небесный потрошитель","1",0.005],["рецепт: янтарный плащ","1",0.1],["рецепт: мантия боевого мага","1",0.1],["рецепт: пояс боевого мага","1",0.1],["рецепт: кольцо придворного мага","1",0.1],["рецепт: посох боевого мага","1",0.1]],"s":"zolotoy-golem"},{"n":"Алмазный голем","l":36,"a":1,"h":1603,"x":1230,"p":["Каменные Сады"],"d":[["золотые монеты","6500",1],["золотые монеты","65–85",100],["небесный потрошитель","1",0.005],["рецепт: мантия боевого мага","1",0.1],["рецепт: пояс боевого мага","1",0.1],["рецепт: кольцо боевого мага","1",0.1],["рецепт: посох согласия","1",0.1]],"s":"almaznyy-golem"},{"n":"Белый волк","l":36,"a":1,"h":1087,"x":1230,"p":["Остров Оборотней"],"d":[["сырое мясо","1",15],["золотые монеты","55–75",100],["плащ заката","1",0.01],["малый железный шлем","1",0.01],["тяжелая куртка эльфов","1",0.01],["штаны воина","1",0.01],["лесные боты","1",0.01],["шкура волка","1",50],["кости волка","1",4],["коготь волка","1",4],["рецепт: боевая шпага","1",0.1],["рецепт: сапоги легкости","1",0.1],["рецепт: кольцо боевого мага","1",0.1],["рецепт: посох согласия","1",0.1]],"s":"belyy-volk"},{"n":"Большой дефозавр","l":36,"a":1,"h":1359,"x":1230,"p":["Затерянный Остров"],"d":[["золотые монеты","100–120",100],["рецепт: боевая шпага","1",0.1],["рецепт: пояс согласия","1",0.1],["рецепт: кольцо согласия","1",0.1],["рецепт: орлиный рог","1",0.1]],"s":"bolshoy-defozavr"},{"n":"Защитница коридора","l":38,"a":1,"h":902,"x":1290,"p":["Замок Маген"],"d":[],"s":"zaschitnitsa-koridora"},{"n":"Старшая Защитница Врат","l":45,"a":1,"h":831,"x":1500,"p":["Замок Маген"],"d":[],"s":"starshaya-zaschitnitsa-vrat"},{"n":"Старшая Защитница Коридора","l":45,"a":1,"h":1480,"x":1500,"p":["Замок Маген","Остров пиратов"],"d":[],"s":"starshaya-zaschitnitsa-koridora"},{"n":"Защитница Кристалла","l":50,"a":1,"h":1280,"x":1650,"p":["Замок Маген"],"d":[],"s":"zaschitnitsa-kristalla"}];
+const SPR={'Серый Волк':['/img/mobs/wolf.png',96],'Черный медведь':['/img/mobs/bear.png',165],'Железный голем':['/img/mobs/golem.png',140],'Лесной Гоблин':['/img/mobs/goblin.png',44]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const maxH=Math.max(...MOBS.map(m=>m.h));
+$('cards').innerHTML=['Серый Волк','Лесной Гоблин','Черный медведь','Железный голем'].map(n=>{const m=MOBS.find(x=>x.n===n);if(!m)return'';
+  return `<article class="mcard"><div class="pic"><img src="${SPR[n][0]}" style="width:${SPR[n][1]}px" alt="${esc(n)} в игре"></div><div class="body"><h3><a href="/mobs/${m.s}/" style="color:inherit;text-decoration:none">${esc(m.n)}</a></h3>
+  <div class="meta"><span class="pill">Уровень ${m.l}</span><span class="pill r">${m.h.toLocaleString('ru-RU')} HP</span><span class="pill">${m.x} опыта</span></div>
+  <div class="hp" aria-hidden="true"><i style="width:${Math.max(4,Math.round(Math.sqrt(m.h/maxH)*100))}%"></i></div>
+  <div class="where">Обитает: ${esc(m.p.slice(0,3).join(', '))}</div></div></article>`}).join('');
+const locs=[...new Set(MOBS.flatMap(m=>m.p))].sort((a,b)=>a.localeCompare(b,'ru'));
+$('loc').insertAdjacentHTML('beforeend',locs.map(l=>`<option>${esc(l)}</option>`).join(''));
+let sk='l',dir=1;const open=new Set();
+const pct=v=>v==null?'':(v>=1?Math.round(v)+'%':String(v).replace('.',',')+'%');
+function render(){
+  const q=$('q').value.trim().toLowerCase(),lv=$('lv').value,ag=$('ag').value,lc=$('loc').value;
+  const r=MOBS.filter(m=>{if(q&&!m.n.toLowerCase().includes(q)&&!m.d.some(d=>d[0].toLowerCase().includes(q)))return false;
+    if(lv){const[a,b]=lv.split('-').map(Number);if(m.l<a||m.l>b)return false}
+    if(ag!==''&&String(m.a)!==ag)return false;if(lc&&!m.p.includes(lc))return false;return true});
+  r.sort((a,b)=>{const x=a[sk],y=b[sk];return(typeof x==='string'?x.localeCompare(y,'ru'):x-y)*dir});
+  $('cnt').textContent=`Показано ${r.length} из ${MOBS.length}`;
+  $('rows').innerHTML=r.length?r.map(m=>{const id='m'+MOBS.indexOf(m),o=open.has(id);
+    return `<tr><td><a href="/mobs/${m.s}/">${mico(m.s)}<b>${esc(m.n)}</b></a><br><span class="${m.a?'agr':'calm'}">${m.a?'Агрессивный':'Мирный'}</span></td><td class="n">${m.l<0?0:m.l}</td>`+
+    `<td class="n">${m.h.toLocaleString('ru-RU')}</td><td class="n">${m.x.toLocaleString('ru-RU')}</td>`+
+    `<td>${esc(m.p.slice(0,3).join(', '))}${m.p.length>3?' и др.':''}</td><td><button class="more" data-id="${id}" aria-expanded="${o}">${o?'Скрыть':'Показать'} (${m.d.length})</button></td></tr>`+
+    (o?`<tr class="loot"><td colspan="6"><div class="lootlist">${m.d.length?m.d.map(d=>`<span>${iico(d[0])}${esc(d[0])}${d[1]&&d[1]!=='1'?' ×'+esc(d[1]):''} <i>${d[2]==null?'задание':pct(d[2])}</i></span>`).join(''):'Полезной добычи нет'}</div></td></tr>`:'')}).join('')
+    :`<tr><td colspan="6" class="note" style="padding:24px;text-align:center">Никого не нашлось — попробуйте другое название или сбросьте фильтры.</td></tr>`;
+}
+function mico(sl){return`<img class="ico s" src="/img/mobs/ico/${sl}.webp?v=7" width="36" height="36" alt="" loading="lazy">`}
+let IIC={};function iico(n){const i=IIC[n];return i?`<img class="ico s" src="/img/icons/${i}.png" width="36" height="36" alt="" loading="lazy">`:''}
+fetch('/assets/item_ids.json?v=7').then(r=>r.json()).then(j=>{IIC=j;render()}).catch(()=>{});
+['q','lv','ag','loc'].forEach(id=>$(id).addEventListener('input',render));
+document.querySelector('#tbl thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dir=sk===b.dataset.s?-dir:1;sk=b.dataset.s;render()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const id=b.dataset.id;open.has(id)?open.delete(id):open.add(id);render()});
+render();
+const NEWS_FALLBACK=[{"date":"2026-12-24","tag":"Событие","title":"Новый год в Городе Белого камня","text":"На площади стоит ёлка, под ней каждого героя ждёт подарок. Дед Мороз и Снегурочка дают праздничные задания и меняют снежинки на подарки."},{"date":"2026-12-24","tag":"Обновление игры","title":"Рейтинги игроков и кланов","text":"Лучшие по уровню, по душам и по каждому навыку. В игре рейтинг открывает кнопка с кубком."},{"date":"2026-12-24","tag":"Обновление игры","title":"Задания дня","text":"Каждый день новая охота, работа и испытание, а за вход в игру даётся подарок."}];
+const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const items=a=>{if(!Array.isArray(a)||!a.length)return'';const N=5;if(a.length<=N+1)return li(a);const r=a.length-N;return li(a.slice(0,N))+`<details><summary>Ещё ${r} ${r%10==1&&r%100!=11?'изменение':r%10>=2&&r%10<=4&&(r%100<10||r%100>=20)?'изменения':'изменений'} ↓</summary>${li(a.slice(N))}</details>`};
+const forum=u=>typeof u==='string'&&'https://forum.arena2d-fans.ru'&&u.startsWith('https://forum.arena2d-fans.ru/')?`<a class="disc" href="${esc(u)}">Обсудить на форуме →</a>`:'';
+const TRL={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
+const nurl=n=>'/news/'+n.date+'-'+String(n.title).toLowerCase().split('').map(c=>c in TRL?TRL[c]:c).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').split('-').slice(0,6).join('-')+'/';
+const showNews=list=>{$('newsList').innerHTML=list.slice(0,6).map(n=>`<article class="post"><span class="k">${esc(n.tag||'')}</span><time datetime="${esc(n.date)}">${esc(new Date(n.date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}))}</time><h3><a href="${nurl(n)}">${esc(n.title)}</a></h3>${n.text?`<p>${esc(n.text)}</p>`:''}${items(n.items)}${forum(n.forum)}</article>`).join('')};
+showNews(NEWS_FALLBACK);
+fetch('news.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length)showNews(j.sort((a,b)=>b.date.localeCompare(a.date)))}).catch(()=>{});
+const cv=$('snow'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let fl=[];
+function size(){cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;const n=Math.round(cv.clientWidth/9);fl=Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*2.2+.6)*devicePixelRatio,s:Math.random()*.8+.3,w:Math.random()*Math.PI*2}))}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.85)';for(const f of fl){f.y+=f.s*devicePixelRatio;f.w+=.01;f.x+=Math.sin(f.w)*.4*devicePixelRatio;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}if(!reduce)requestAnimationFrame(tick)}
+const snowRO=new ResizeObserver(size);snowRO.observe(cv);size();tick();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+/* Яндекс Метрика: номер счётчика задаётся в _build/config.py */
+const METRIKA_ID = 115014270;
+{
+  if (METRIKA_ID) {
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+    for (var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+    ym(METRIKA_ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+  }
+  const goal=(name,params)=>{try{if(METRIKA_ID&&window.ym)ym(METRIKA_ID,'reachGoal',name,params)}catch(e){}};
+  const where=el=>el.closest('.top')?'шапка':el.closest('.hero')?'первый экран':el.closest('.final')?'финал':el.closest('.steps')||el.closest('section')&&el.closest('section').querySelector('.steps')?'шаги':'другое';
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(a){const h=a.getAttribute('href');
+      if(h.startsWith('https://mirareny.ru'))goal('play_click',{place:where(a)});
+      else if(h==='/map/'||h.includes('arena2d-map'))goal('map_open');}
+    const s=e.target.closest('details.db>summary');if(s)goal('bestiary_open');
+  });
+}
+</script>
+<script src="/assets/tools.js?v=13" defer></script>
+</body>
+</html>
