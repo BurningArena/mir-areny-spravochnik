@@ -13,11 +13,12 @@ NAME = 'Мир Арены'                           # название игры
 FULL = 'Мир Арены — справочник игрока'       # название сайта
 GAME = 'https://mirareny.ru'                 # сайт игры
 PLAY = GAME + '/login#reg'                   # куда ведут кнопки «Играть»
+HOME = GAME + '/home'                        # куда ведёт кнопка «Сайт игры»
 FORUM = 'https://forum.arena2d-fans.ru'      # пустая строка — убрать форум из меню и новостей
 FORUM_FEED = False                           # показывать на главной свежие темы форума
 REPORT = 'https://vk.me/join/NVCnqEC6NfPI6hRzASA8z0_OZMQvgGF81BE='   # чат, куда уходят сообщения об ошибках
 METRIKA = 115014270
-V = {'css': 12, 'tools': 20, 'calc': 4, 'data': 14}   # номера версий файлов: увеличьте, если правили сам файл
+V = {'css': 13, 'tools': 20, 'calc': 4, 'data': 14}   # номера версий файлов: увеличьте, если правили сам файл
 
 GAME_HOST = GAME.split('//')[1]
 
@@ -32,13 +33,14 @@ def links(m):
     return ''.join('<a href="%s">%s</a>' % x for x in m)
 
 
-HEADER = ('<header class="top"><div class="bar">\n  %s\n  <nav class="nav">%s</nav>\n  %s\n  <a class="btn hot" href="%s">Играть</a>\n</div></header>\n'
-          % (LOGO, links(MENU), SEARCH, PLAY))
+GAMESITE = '<a class="btn gsite" href="%s" aria-label="Сайт игры">Сайт<span>&nbsp;игры</span></a>' % HOME
+HEADER = ('<header class="top"><div class="bar">\n  %s\n  <nav class="nav">%s</nav>\n  %s\n  %s\n  <a class="btn hot" href="%s">Играть</a>\n</div></header>\n'
+          % (LOGO, links(MENU), SEARCH, GAMESITE, PLAY))
 ABOUT = ('Справочник игроков браузерной игры «%s». Данные взяты из самой игры. Сайт игры — <a href="%s/">%s</a>. '
          'Справочник использует Яндекс Метрику для подсчёта посещений.' % (NAME, GAME, GAME_HOST))
 FOOT = '<footer class="foot"><div class="wrap fw">\n  <span>%s</span>\n  <nav>%s</nav>\n</div></footer>\n' % (ABOUT, links([('/', 'Главная')] + MENU))
 METRIKA_JS = ("""<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(%d,'init',{webvisor:true,clickmap:true,trackLinks:true,accurateTrackBounce:true});
-document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(a&&a.getAttribute('href').indexOf('%s')===0){try{ym(%d,'reachGoal','play_click',{place:'подстраница'})}catch(_){}}});</script>\n"""
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(a&&a.getAttribute('href').indexOf('%s')===0&&a.getAttribute('href').indexOf('/home')<0){try{ym(%d,'reachGoal','play_click',{place:'подстраница'})}catch(_){}}});</script>\n"""
               % (METRIKA, GAME, METRIKA))
 FOOTER = ('\n<section class="cta wrap"><div><h2>Попробуй сам</h2><p>«%s» — бесплатная онлайн-игра прямо в браузере, на компьютере и телефоне.</p></div>'
           '<a class="btn hot" href="%s">Играть бесплатно</a></section>\n%s%s<script src="/assets/tools.js?v=%d" defer></script>\n</body></html>\n'
@@ -77,7 +79,7 @@ def write(path, s):
 def fill(s):
     """Подставляет настройки в шаблоны из _build/src: {{SITE}}, {{PLAY}} и т. д."""
     d = {'SITE': SITE, 'HOST': HOST, 'NAME': NAME, 'FULL': FULL, 'GAME': GAME, 'GAME_HOST': GAME_HOST, 'PLAY': PLAY, 'FORUM': FORUM, 'ABOUT': ABOUT,
-         'LOGO': LOGO, 'MENU': links(MENU), 'SEARCH': SEARCH, 'METRIKA': METRIKA, 'REPORT': REPORT, **{'V_' + k: v for k, v in V.items()}}
+         'LOGO': LOGO, 'MENU': links(MENU), 'SEARCH': SEARCH, 'GAMESITE': GAMESITE, 'HOME': HOME, 'METRIKA': METRIKA, 'REPORT': REPORT, **{'V_' + k: v for k, v in V.items()}}
     s = re.sub(r'\{\{(\w+)\}\}', lambda m: str(d[m.group(1)]) if m.group(1) in d else m.group(0), s)
     left = re.findall(r'\{\{\w+\}\}', s)
     assert not left, 'нет значения для ' + ', '.join(left)

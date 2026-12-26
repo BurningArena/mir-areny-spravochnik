@@ -44,13 +44,14 @@ a{color:inherit}
 .nav{display:flex;gap:2px;margin-left:auto;flex:none}
 .nav a{flex:none;white-space:nowrap;padding:10px 14px;border-radius:999px;text-decoration:none;color:#c9dcd7;font-weight:600;font-size:15px}
 .nav a:hover{background:rgba(214,238,245,.1);color:#fff}
-.bar .btn{min-height:44px;padding:0 20px}
-@media(max-width:1240px){.nav a{padding:10px 10px}}@media(max-width:1180px){.fan{display:none}}@media(max-width:1080px){.nav a[href="/news/"]{display:none}}@media(max-width:900px){.nav a[href="/magiya/"]{display:none}}@media(max-width:800px){.nav{display:none}.sbtn{margin-left:auto}}
+.bar .btn{min-height:44px;padding:0 20px}.bar .gsite{gap:0;padding:0 16px;white-space:nowrap;border-color:rgba(255,123,82,.55)}.bar .gsite:hover{background:rgba(255,123,82,.16)}
+@media(max-width:1400px){.bar{gap:12px}.nav a{padding:10px 8px}}@media(max-width:1300px){.fan{display:none}}@media(max-width:1130px){.nav a[href="/news/"]{display:none}}@media(max-width:1040px){.nav a[href="/magiya/"]{display:none}}@media(max-width:960px){.nav a[href="/tools/"]{display:none}}@media(max-width:860px){.nav{display:none}.sbtn{margin-left:auto}}@media(max-width:480px){.bar{gap:7px;padding-left:14px}.logo{font-size:15px}.bar .btn{padding:0 14px}.bar .gsite{padding:0 12px}.gsite span{display:none}}@media(max-width:350px){.logo{font-size:13px}.bar .btn{padding:0 10px}.bar .gsite{padding:0 9px}}
 </style>
 <header class="top"><div class="bar">
   <a class="logo" href="/">Мир <span>Арены</span> <small class="fan">справочник</small></a>
   <nav class="nav"><a href="/baza/">База знаний</a><a href="/mobs/">Монстры</a><a href="/items/">Предметы</a><a href="/map/">Карта</a><a href="/magiya/">Магия</a><a href="/tools/">Инструменты</a><a href="https://forum.arena2d-fans.ru/">Форум</a><a href="/news/">Новости</a></nav>
   <button class="sbtn" type="button" data-search aria-label="Поиск по сайту"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <a class="btn gsite" href="https://mirareny.ru/home" aria-label="Сайт игры">Сайт<span>&nbsp;игры</span></a>
   <a class="btn hot" href="https://mirareny.ru/login#reg">Играть</a>
 </div></header>
 
@@ -388,7 +389,7 @@ const METRIKA_ID = 115014270;
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
     if(a){const h=a.getAttribute('href');
-      if(h.startsWith('https://mirareny.ru'))goal('play_click',{place:where(a)});
+      if(h.startsWith('https://mirareny.ru')&&!h.includes('/home'))goal('play_click',{place:where(a)});
       else if(h==='/map/'||h.includes('arena2d-map'))goal('map_open');}
     const s=e.target.closest('details.db>summary');if(s)goal('bestiary_open');
   });

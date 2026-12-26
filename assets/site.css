@@ -15,10 +15,11 @@ a{color:var(--ice)}
 .logo{font:800 17px Unbounded,sans-serif;text-decoration:none;color:var(--ink);white-space:nowrap}.logo span{color:var(--red)}
 .fan{font:700 11px Manrope,sans-serif;padding:3px 8px;border-radius:999px;border:1px solid rgba(214,238,245,.3);color:#c9dcd7;vertical-align:middle;margin-left:4px}
 .nav{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap}
-.nav a{flex:none;white-space:nowrap;padding:10px 12px;border-radius:999px;text-decoration:none;color:#c9dcd7;font-weight:600;font-size:15px}.nav a:hover{background:var(--glass);color:#fff}
-@media(max-width:1240px){.nav a{padding:10px 9px}}@media(max-width:1180px){.fan{display:none}}
-@media(min-width:801px) and (max-width:1080px){.nav a[href="/news/"]{display:none}}@media(min-width:801px) and (max-width:900px){.nav a[href="/magiya/"]{display:none}}
-.top .btn{min-height:42px;padding:0 18px}
+.nav a{flex:none;white-space:nowrap;padding:10px 9px;border-radius:999px;text-decoration:none;color:#c9dcd7;font-weight:600;font-size:15px}.nav a:hover{background:var(--glass);color:#fff}
+@media(max-width:1400px){.bar{gap:12px}.nav a{padding:10px 8px}}@media(max-width:1300px){.fan{display:none}}
+@media(min-width:801px) and (max-width:1190px){.nav a[href="/news/"]{display:none}}@media(min-width:801px) and (max-width:1102px){.nav a[href="/magiya/"]{display:none}}@media(min-width:801px) and (max-width:1028px){.nav a[href="/tools/"]{display:none}}@media(min-width:801px) and (max-width:900px){.nav a[href="/map/"]{display:none}}@media(min-width:801px) and (max-width:836px){.nav a[href="/items/"]{display:none}}
+.top .btn{min-height:42px;padding:0 18px}.top .gsite{padding:0 15px;white-space:nowrap;border-color:rgba(255,123,82,.55)}.top .gsite:hover{background:rgba(255,123,82,.16)}
+@media(max-width:480px){.bar{gap:8px!important}.logo{font-size:16px}.top .btn{padding:0 14px}.top .gsite{padding:0 12px}.gsite span{display:none}}@media(max-width:350px){.bar{gap:5px!important}.sbtn{width:38px}.logo{font-size:13px}.top .btn{padding:0 10px}.top .gsite{padding:0 9px}}
 @media(max-width:800px){.bar{flex-wrap:wrap;gap:10px}.nav{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav a{white-space:nowrap;padding:8px 12px;flex:none}.sbtn{margin-left:auto}}
 .crumbs{margin:26px 0 18px;font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}.crumbs span{margin:0 4px}
 .phead{margin-bottom:28px}.eyebrow{display:inline-block;color:var(--red2);font-weight:800;font-size:15px;margin-bottom:12px}
