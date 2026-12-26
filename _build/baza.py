@@ -385,7 +385,11 @@ def npc_page(n):
         for t, ns in sorted(by.items(), key=lambda z: SECT_ORDER.index(z[0])):
             rows = [[IT.item_link(it, True), ' / '.join(e(p) for p in sorted(g[it], key=lambda s: (len(s), s)))] for it in sorted(ns, key=order)]
             secs.append('<section><h3>%s</h3>%s</section>' % (e(t), simple_table(['Товар', 'Цена'], rows, (1,))))
-        body.append('<h2>Что продаёт</h2><p class="muted">Цены без навыка «Скидка».%s</p><div class="shop">%s</div>' % (
+        back = next((PROPS[i]['back'] for i in g if PROPS.get(i, {}).get('back')), 0)
+        if back:
+            body.append('<h2>Курс</h2>' + simple_table(['Обмен', 'Цена'], [['Купить 1 Pt', ' / '.join(e(p) for p in g['платиновые монеты'])], ['Сдать 1 Pt', num(back) + ' Au']], (1,)))
+        else:
+            body.append('<h2>Что продаёт</h2><p class="muted">Цены без навыка «Скидка».%s</p><div class="shop">%s</div>' % (
             ' Свитки артефактности продаются за платину, цены в <a href="/baza/artefakty/">статье об артефактах</a>.' if v['role'] == 'Торговец свитками' else '', ''.join(secs)))
     return shell('/npc/%s/' % NPC_SLUG[n], e(n), e(short) + '.', '\n'.join(body), eyebrow='Жители Арены', crumbs=[('Жители', '/npc/')],
                  ptitle='%s — где найти%s | %s' % (n, ' и что продаёт' if g else '', NAME), desc='%s в игре «%s». %s Координаты%s.' % (n, NAME, about, ', товары и цены' if g else ''))

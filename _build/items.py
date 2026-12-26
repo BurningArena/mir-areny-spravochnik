@@ -249,8 +249,15 @@ def b_shops(n):
         '' if inside else 'рядом: ', loc_link((ln, ls)),
         ', '.join('%s%s <a class="muted" href="/map/#xy=%d,%d">%d, %d</a>' % (KB.npc_link(w), ' (%s)' % e(b) if many else '', x, y, x, y) for w, x, y, b in sorted(v)))
         for (ln, ls, inside), v in sorted(by.items()))
-    return ("<section><h2>Где купить</h2><p>Цена: <b>%s</b>. Навык «Скидка» делает её ниже.</p><div class='scroll'><table class='stack'><thead><tr><th>Где</th><th>Торговец и его координаты</th></tr></thead>"
-            "<tbody>%s</tbody></table></div></section>") % (e(' / '.join(prices(n))), tr)
+    pr = prices(n)
+    if PROPS[n].get('back'):
+        note = 'Обратно Обменник берёт 1 Pt за <b>%s Au</b>. Курс один для всех: навыки «Скидка» и «Наценка» на него не действуют.' % num(PROPS[n]['back'])
+    elif any('Au' in p for p in pr):
+        note = 'Навык «Скидка» делает её ниже.' if not any('Pt' in p for p in pr) else 'Навык «Скидка» снижает только цену в золоте.'
+    else:
+        note = 'Навык «Скидка» на цены в платине не действует.'
+    return ("<section><h2>%s</h2><p>Цена: <b>%s</b>. %s</p><div class='scroll'><table class='stack'><thead><tr><th>Где</th><th>Торговец и его координаты</th></tr></thead>"
+            "<tbody>%s</tbody></table></div></section>") % ('Где обменять' if PROPS[n].get('back') else 'Где купить', e(' / '.join(pr)), note, tr)
 
 
 def b_uses(n):
@@ -312,8 +319,11 @@ def item_page(n):
         ways.append(s + '.')
         stats += [('Падает с', '%d %s' % (cnt, plural(cnt, 'монстра', 'монстров', 'монстров')))] + ([('Лучший шанс', pct(b[1][2]))] if b else [])
     if pr:
-        ways.append('Продаётся у торговцев: %s.' % ' / '.join(pr))
+        back = PROPS[n].get('back')
+        ways.append('Меняет Обменник: купить 1 Pt стоит %s, за сданную 1 Pt он даёт %s Au.' % (' / '.join(pr), num(back)) if back else 'Продаётся у торговцев: %s.' % ' / '.join(pr))
         stats.append(('Купить', ' / '.join(pr)))
+        if back:
+            stats.append(('Сдать', num(back) + ' Au'))
     if res.get('places'):
         ways.append('Добывают навыком «%s».' % res['skill'])
         stats.append(('Навык', res['skill']))
