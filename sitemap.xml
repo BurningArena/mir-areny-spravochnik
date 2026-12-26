@@ -75,11 +75,13 @@
   <url><loc>https://arena2d-fans.ru/baza/slitki/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/smert/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/strely/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/sunduk/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/svitki-teleporta/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/svitki-umensheniya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/teleporty/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/tigli/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/topory/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/baza/turnir/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/upravlenie/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/zadaniya-dnya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/zamki/</loc><priority>0.6</priority></url>
@@ -94,14 +96,11 @@
   <url><loc>https://arena2d-fans.ru/items/amulet-boevogo-maga/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-charodeya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-duha/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/amulet-kinzhal/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-maga/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-monaha/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-nadezhdy/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/amulet-polumesyatsa/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-pridvornogo-maga/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-putnika/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/amulet-ravnovesiya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-sily/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-soglasiya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/amulet-uchenika/</loc><priority>0.6</priority></url>
@@ -128,7 +127,6 @@
   <url><loc>https://arena2d-fans.ru/items/brevna-kedra/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/brevna-sosny/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/brevna-yasenya/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/brilliantovoe-koltso/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/brilliantovyy-amulet/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/bronya-ravnovesiya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/bronya-strazha/</loc><priority>0.6</priority></url>
@@ -171,13 +169,11 @@
   <url><loc>https://arena2d-fans.ru/items/elitnyy-mech/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/gigantskaya-kotomka/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/goblinskaya-kozha/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/granatovyy-amulet/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/gromoverzhets/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/hleb/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/hlopkovaya-yubka/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/holschovaya-yubka/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/igla/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/izumrudnyy-amulet/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kedrovyy-stol/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kedrovyy-stul/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kedrovyy-sunduk/</loc><priority>0.6</priority></url>
@@ -202,11 +198,8 @@
   <url><loc>https://arena2d-fans.ru/items/koltso-maga/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/koltso-monaha/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/koltso-nadezhdy/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/koltso-obozhaniya/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/koltso-poryadka/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/koltso-pridvornogo-maga/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/koltso-putnika/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/koltso-ravnovesiya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/koltso-sily/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/koltso-soglasiya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/koltso-uchenika/</loc><priority>0.6</priority></url>
@@ -222,10 +215,7 @@
   <url><loc>https://arena2d-fans.ru/items/kozhanye-botinki/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kozhanye-sapogi/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kozhanye-shtany/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/kozhanyy-poyas/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kozhanyy-shlem/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/krest-lazurit/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/krestik/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kristal/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kristalnye-strely-lovkost/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/kristalnye-strely-strelba/</loc><priority>0.6</priority></url>
@@ -240,7 +230,6 @@
   <url><loc>https://arena2d-fans.ru/items/lesnoy-dospeh/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/lesnye-boty/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/lnyanoy-sarafan/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/lunnyy-kamen/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/malaya-kotomka/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/malenkiy-bochonok/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/malyy-bronzovyy-shlem/</loc><priority>0.6</priority></url>
@@ -274,7 +263,6 @@
   <url><loc>https://arena2d-fans.ru/items/mednyy-topor/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/medvezhonok/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/medvezhya-kozha/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/mesyats-iz-krasnogo-dereva/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/molot/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/morkovnyy-sok/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/mors/</loc><priority>0.6</priority></url>
@@ -301,7 +289,6 @@
   <url><loc>https://arena2d-fans.ru/items/olovyannaya-ruda/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/orlinyy-rog/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/osadnyy-luk/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/osinovyy-mesyats/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/otvar-myaty/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/otvar-romashki/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/pantsir-varvara/</loc><priority>0.6</priority></url>
@@ -340,7 +327,6 @@
   <url><loc>https://arena2d-fans.ru/items/poyas-nadezhdy/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/poyas-pridvornogo-maga/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/poyas-putnika/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/poyas-ravnovesiya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/poyas-s-shitem/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/poyas-sily/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/poyas-soglasiya/</loc><priority>0.6</priority></url>
@@ -621,9 +607,7 @@
   <url><loc>https://arena2d-fans.ru/items/schit-ravnovesiya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/schit-rytsarya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/schit-varvara/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/serebryannyy-polumesyats/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/serebryanoe-koltso/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/serebryanyy-krest/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/sherstyanoe-plate/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/shirokiy-mech/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/shkatulka/</loc><priority>0.6</priority></url>
@@ -775,7 +759,6 @@
   <url><loc>https://arena2d-fans.ru/items/zheleznye-shtany/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/zheleznye-strely/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/zheleznyy-podsvechnik/</loc><priority>0.6</priority></url>
-  <url><loc>https://arena2d-fans.ru/items/zheleznyy-poyas/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/zheleznyy-shlem/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/zheleznyy-topor/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/items/zolotoe-koltso/</loc><priority>0.6</priority></url>
@@ -895,6 +878,7 @@
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-dvoynoy-opyt-na-vse-prazdniki/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-kristally-areny-24-novyh-zadaniya-s/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-strely-dlya-luchnikov-i-svoystva-veschey/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/news/2026-12-26-turnir-sunduk-i-novye-pravila-boya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/belyy-mag/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/broker/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/bronnik-pereplut/</loc><priority>0.6</priority></url>

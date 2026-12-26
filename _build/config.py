@@ -17,7 +17,7 @@ FORUM = 'https://forum.arena2d-fans.ru'      # пустая строка — у�
 FORUM_FEED = False                           # показывать на главной свежие темы форума
 REPORT = 'https://vk.me/join/NVCnqEC6NfPI6hRzASA8z0_OZMQvgGF81BE='   # чат, куда уходят сообщения об ошибках
 METRIKA = 115014270
-V = {'css': 11, 'tools': 19, 'calc': 4, 'data': 13}   # номера версий файлов: увеличьте, если правили сам файл
+V = {'css': 12, 'tools': 20, 'calc': 4, 'data': 14}   # номера версий файлов: увеличьте, если правили сам файл
 
 GAME_HOST = GAME.split('//')[1]
 
