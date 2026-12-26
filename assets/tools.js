@@ -4,8 +4,8 @@
   'use strict';
   var DBP = null;
   var ICO = {};
-  function db() { return DBP || (DBP = Promise.all([fetch('/assets/db.json?v=11').then(function (r) { return r.json(); }), fetch('/assets/item_ids.json?v=11').then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (a) { ICO = a[1] || {}; return a[0]; })); }
-  function mobIco(slug) { return '<img class="ico s" src="/img/mobs/ico/' + slug + '.webp?v=11" width="36" height="36" alt="" loading="lazy">'; }
+  function db() { return DBP || (DBP = Promise.all([fetch('/assets/db.json?v=12').then(function (r) { return r.json(); }), fetch('/assets/item_ids.json?v=12').then(function (r) { return r.json(); }).catch(function () { return {}; })]).then(function (a) { ICO = a[1] || {}; return a[0]; })); }
+  function mobIco(slug) { return '<img class="ico s" src="/img/mobs/ico/' + slug + '.webp?v=12" width="36" height="36" alt="" loading="lazy">'; }
   function itemIco(n, big) { var id = ICO[n]; return id ? '<img class="ico' + (big ? ' big' : ' s') + '" src="/img/icons/' + id + '.png" width="36" height="36" alt="" loading="lazy">' : ''; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -26,9 +26,9 @@
   /* ---------- поиск по сайту ---------- */
   var TOOLS = [['Рубка леса и добыча руды', '/remesla/', 'ремесла ремёсла рубка лес руда рудник дерево'], ['Навыки и «Башня»', '/umeniya/', 'навыки умения башня прокачка скилл класс воин силовой удар уворот меткий критический второе дыхание каменная стрела стальное тело отравленное оружие'], ['Магия', '/magiya/', 'магия заклинания маг мана стихии свет хаос'], ['Рецепты', '/recepty/', 'рецепты крафт кузнец плотник портной'], ['Самая редкая добыча', '/redkaya-dobycha/', 'редкая добыча редкие предметы шанс'], ['Калькулятор крафта', '/kalkulyator/', 'калькулятор крафт сколько руды слитков досок кожи сырьё посчитать'], ['Где добыть?', '/gde-dobyt/', 'где добыть предмет добыча лут дроп ресурсы'], ['Кого бить на моём уровне', '/kogo-bit/', 'кого бить прокачка уровень опыт фарм'], ['Сравнение монстров', '/sravnenie/', 'сравнение сравнить монстров'], ['Карта ресурсов и монстров', '/map/', 'карта мира ресурсы монстры'], ['Все монстры', '/mobs/', 'бестиарий монстры мобы'], ['Все предметы', '/items/', 'предметы вещи оружие броня'], ['Все локации', '/locations/', 'локации города замки']];
   var SPP = null;   // заклинания нужны только поиску, поэтому грузятся вместе с ним
-  function spells() { return SPP || (SPP = fetch('/assets/spells.json?v=11').then(function (r) { return r.json(); }).catch(function () { return []; })); }
+  function spells() { return SPP || (SPP = fetch('/assets/spells.json?v=12').then(function (r) { return r.json(); }).catch(function () { return []; })); }
   var KBP = null;   // статьи, жители, задания и вопросы базы знаний — тоже только для поиска
-  function kb() { return KBP || (KBP = fetch('/assets/poisk.json?v=11').then(function (r) { return r.json(); }).catch(function () { return []; })); }
+  function kb() { return KBP || (KBP = fetch('/assets/poisk.json?v=12').then(function (r) { return r.json(); }).catch(function () { return []; })); }
   var ov;
   function openSearch() {
     if (!ov) {

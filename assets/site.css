@@ -174,3 +174,4 @@ section>h2 small a{font:600 15px Manrope,sans-serif;margin-left:8px}
 @media(max-width:600px){.props{grid-template-columns:1fr 1fr}.props div{padding:10px 14px}}
 .nostack td:first-child{white-space:nowrap}
 @media(max-width:600px){.nostack th,.nostack td{padding-left:6px;padding-right:6px;font-size:13px}.nostack th{white-space:normal;vertical-align:bottom}}
+@media(max-width:800px){section[id],h2[id]{scroll-margin-top:130px}.stats b.t{font-size:15px}}

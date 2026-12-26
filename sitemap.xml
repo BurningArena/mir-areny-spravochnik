@@ -893,6 +893,7 @@
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-bolshoe-obnovlenie-26-dekabrya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-dobycha-v-zamke-shkatulki-i-baza/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-dvoynoy-opyt-na-vse-prazdniki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/news/2026-12-26-kristally-areny-24-novyh-zadaniya-s/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/news/2026-12-26-strely-dlya-luchnikov-i-svoystva-veschey/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/belyy-mag/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/broker/</loc><priority>0.6</priority></url>
@@ -920,22 +921,46 @@
   <url><loc>https://arena2d-fans.ru/npc/torgovets-svitkami/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/torgovets/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/npc/trener-navykov/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/chernye-medvedi/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/desyatyy-uroven/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/dobro-pozhalovat/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/doroga-v-kafemaks/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/drevnie-prizraki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/gobliny-pod-stenami/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/golosa-na-vostoke/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/gorodskie-sluzhby/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/kristall-morana/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/lesnye-gobliny/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/mech-luk-ili-posoh/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/mednye-velikany/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/molodye-yaschery/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/morskie-volki/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/myshi-u-gorodskih-sten/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/otryad-batora/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/pervaya-doska/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/pervaya-kotomka/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/pervyy-oskolok/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/pervyy-slitok/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/po-odezhke-vstrechayut/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/posledniy-oplot/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/posledniy-pohod-goblinov/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/prizraki-nor-laeda/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/razvedchiki-minotavrov/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/rechnye-prizraki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/ruda-iz-kamnya/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/serye-volki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/shkury-dlya-zastav/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/shpiony-u-sten/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/stepnye-gobliny/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/strazha-iz-cheshui/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/tropa-minotavrov/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/tusklyy-kristall/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/uzhasnye-krysy/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/uzhin-i-polevaya-rabota/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/volchata/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/vor-s-meshkom/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/vozvraschenie-sveta/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/vybor-puti/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/zheleznoe-serdtse/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/zadaniya/zlye-medvedi/</loc><priority>0.6</priority></url>
 </urlset>

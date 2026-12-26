@@ -322,7 +322,7 @@ ABOUT = {
     'Столяр': ('Всё для дерева: топоры, пилы, рецепты', 'Рядом со Столяром стоит деревообрабатывающий станок. Продаёт топоры, пилы, рубанки, рецепты стрел и мебели, покупает брёвна и доски.'),
     'Кожемяка': ('Всё для кожи: скребки, иглы, нитки', 'Рядом с Кожемякой стоит кожевенный станок. Продаёт скребки, иглы, нитки, дубильное вещество и рецепты одежды, покупает шкуры и кожу.'),
     'Кузнец': ('Всё для металла: кирки, тигли, молоты', 'Рядом с Кузнецом стоит наковальня. Продаёт кирки, тигли, молоты и рецепты изделий, покупает руду и слитки.'),
-    'Обменник': ('Меняет золото на платину', 'Продаёт платиновые монеты за золото. Цена одна для всех, навык «Скидка» на неё не действует.'),
+    'Обменник': ('Меняет золото на платину и обратно', 'Продаёт платиновые монеты за золото и даёт золото за платину. Курс один для всех, навыки «Скидка» и «Наценка» на него не действуют.'),
     'Торговец оружием': ('Мечи, луки, посохи и стрелы', 'Оружие для первых уровней и все виды стрел. Сильное оружие делают игроки, его ищут у Брокера.'),
     'Оружейник Вольха': ('Оружейная лавка за городом', 'Продаёт то же, что и городские Торговцы оружием: мечи, луки, посохи и стрелы.'),
     'Торговец броней': ('Броня, мантии и украшения', 'Шлемы, куртки, штаны, обувь, плащи, щиты, мантии, пояса, амулеты и кольца. Простые вещи за золото, редкие украшения за платину.'),
@@ -377,8 +377,7 @@ def npc_page(n):
         face(n), e(about), '<blockquote>%s</blockquote>' % e(v['self']) if v['self'] else '',
         '<p><a class="btn" href="/baza/%s/">%s</a></p>' % (NPC_MORE[n], e('Подробнее: ' + ART[NPC_MORE[n]]['title'])) if n in NPC_MORE else '')]
     body.append('<section><h2>Где найти</h2>%s</section>' % pl)
-    q = [x for x in QUESTS if n in (x['from'], x['to'])]
-    if n == 'Хранитель': q = [x for x in QUESTS if x['from'] == n or x['to'].startswith('Хранитель К')]
+    q = [x for x in QUESTS + STORY if n in {keeper(x['from']), keeper(x['to'])} | {g.get('npc') for v in x['goals'].values() for g in v}]
     if q: body.append('<section><h2>Задания</h2><div class="chips">%s</div></section>' % ''.join('<a href="%s">%s</a>' % (x['url'], e(x['title'])) for x in q))
     if g:
         secs, by = [], {}
@@ -417,10 +416,12 @@ def residents(l):
 
 
 # ---------- задания ----------
-QUESTS = B['quests']
-for _i, _q in enumerate(QUESTS):
-    _q['url'], _q['i'] = '/zadaniya/%s/' % IT.slug(_q['title']), _i + 1
-assert len({q['url'] for q in QUESTS}) == len(QUESTS)
+QUESTS, STORY, CHAPTERS = B['quests'], B.get('story') or [], B.get('chapters') or []      # обучение и сюжет после него
+for _l in (QUESTS, STORY):
+    for _i, _q in enumerate(_l): _q['url'], _q['i'] = '/zadaniya/%s/' % IT.slug(_q['title']), _i + 1
+assert len({q['url'] for q in QUESTS + STORY}) == len(QUESTS + STORY)
+STORY_NAME = 'Кристаллы Арены'
+STORY_ABOUT = ('Кристаллы замков гаснут: кто-то крадёт их свет.', 'След вора ведёт к гоблинам, големам и ящерам.', 'Осколки надо отбить и вернуть на место.')      # по главам
 WAY = {'STR': 'Воин', 'BOW': 'Лучник', 'INT': 'Маг'}
 
 
@@ -434,38 +435,58 @@ def by_way(d, f):
     return '<ul class="nlist">%s</ul>' % ''.join('<li><b>%s:</b> %s</li>' % (WAY[k], f(v)) for k, v in full.items() if v)
 
 
-things = lambda v: ', '.join(IT.item_link(n) + (' × %s' % num(c) if c > 1 else '') for n, c in v)
+thing = lambda n: IT.item_link(n) if IT.norm(n) in IT.LOW else next(('<a href="%s">%s</a>' % (sec_url(k), e(n)) for w, k in (('силовые удары', 'strike'), ('ауры', 'aura')) if n.startswith(w)), e(n))      # «удары под ваше оружие» — не вещь, а слова
+low1 = lambda i, s: s[:1].lower() + s[1:] if i else s      # вторая цель после «;» — со строчной
+things = lambda v: ', '.join(thing(n) + (' × %s' % num(c).replace(' ', ' ') if c > 1 else '') for n, c in v)
 
 
 def goals_html(gs):
-    return '; '.join('%s%s%s' % (e(g['q']), ': %d' % g['n'] if g['n'] > 1 else '', ' (%s)' % ', '.join(IT.mob_link(MOB[m]) for m in g['mobs']) if g.get('mobs') else '') for g in gs)
+    return '; '.join('%s%s%s' % (e(low1(i, g['q'])), ': %d' % g['n'] if g['n'] > 1 else '', ' (%s)' % ', '.join(IT.mob_link(MOB[m]) for m in g['mobs']) if g.get('mobs') else ' (%s)' % IT.item_link(g['item']) if g.get('item') else '') for i, g in enumerate(gs))
 
 
 def keeper(n):
     """Имя из задания -> житель, у которого есть страница."""
-    return n if n in NPC_SLUG else 'Хранитель'
+    return max((k for k in NPC_SLUG if n == k or n.startswith(k + ' ')), key=len)      # «Кузнец Рамблерсити» -> «Кузнец»
 
 
 def quest_page(q):
     who = lambda n: '<a href="/npc/%s/">%s</a>' % (NPC_SLUG[keeper(n)], e(n))
-    st = [('Задание', '%d из %d' % (q['i'], len(QUESTS))), ('Даёт', who(q['from'])), ('Сдать', who(q['to']))]
+    lv, line = q.get('lv'), STORY if q.get('lv') else QUESTS
+    st = [('Задание', '%d из %d' % (q['i'], len(line)))] + ([('С уровня', lv)] if lv else []) + [('Даёт', who(q['from'])), ('Сдать', who(q['to']))]
     xp = by_way(q['xp'], lambda v: num(v))
-    body = ['<div class="stats s3">%s</div>' % ''.join('<div><span>%s</span><b class="t">%s</b></div>' % x for x in st)]
+    body = ['<div class="stats%s">%s</div>' % ('' if lv else ' s3', ''.join('<div><span>%s</span><b class="t">%s</b></div>' % x for x in st))]
+    if lv: body.append('<section class="lore"><h2>%s</h2><blockquote>%s</blockquote>%s</section>' % (
+        'Что случилось', '<br><br>'.join(e(q['offer'].replace('**', '')).split('\n\n')), '<p>%s</p>' % e(q['road']) if q['road'] else ''))
     if q['goals'] or q['todo']: body.append('<section><h2>Что сделать</h2>%s</section>' % (lambda h: h if h.startswith('<ul') else '<p>%s.</p>' % h)(by_way(q['goals'], goals_html) or e(q['todo'])))
     if q['give']: body.append('<section><h2>Что дадут для задания</h2>%s</section>' % (lambda h: h if h.startswith('<ul') else '<p>%s.</p>' % h)(by_way(q['give'], things)))
     hint = by_way(q['hint'], e)
     if hint: body.append('<section><h2>Подсказка</h2>%s</section>' % (hint if hint.startswith('<ul') else '<p>%s</p>' % hint))
     rw = by_way(q['reward'], things)
-    body.append('<section><h2>Награда</h2>%s<p>Опыт каждому открытому боевому навыку: %s</p></section>' % ((rw if rw.startswith('<ul') else '<p>%s.</p>' % rw) if rw else '', xp if xp.startswith('<ul') else '<b>%s</b>.' % xp))
+    body.append('<section><h2>Награда</h2>%s<p>Опыт каждому открытому боевому навыку: %s</p>%s</section>' % ((rw if rw.startswith('<ul') else '<p>%s.</p>' % rw) if rw else '', xp if xp.startswith('<ul') else '<b>%s</b>.' % xp, '<p>И ещё звание «%s» над именем.</p>' % e(q['honor']) if q.get('honor') else ''))
     if q['spots']:
         ls = []
         for s in q['spots']:
             l, ins = IT.loc_at(*s); ls.append('<li>%s%s <span class="muted">—</span> %s</li>' % ('' if ins else 'рядом: ', IT.loc_link(l), xy(*s)))
         body.append('<section><h2>Где искать</h2><ul class="nlist">%s</ul></section>' % ''.join(ls))
-    p, n = (QUESTS[q['i'] - 2] if q['i'] > 1 else None), (QUESTS[q['i']] if q['i'] < len(QUESTS) else None)
+    al, at = QUESTS + STORY, q['i'] - 1 + (len(QUESTS) if lv else 0)
+    p, n = al[at - 1] if at else None, al[at + 1] if at + 1 < len(al) else None
     body.append('<div class="pn">%s%s</div>' % ('<a class="btn" href="%s">← %s</a>' % (p['url'], e(p['title'])) if p else '<span></span>', '<a class="btn" href="%s">%s →</a>' % (n['url'], e(n['title'])) if n else '<a class="btn" href="/baza/zadaniya-dnya/">Задания дня →</a>'))
-    lead = 'Задание обучающей цепочки, номер %d. Даёт %s, сдать: %s.' % (q['i'], q['from'], q['to'])
+    lead = ('Сюжет «%s», глава %d «%s». ' % (STORY_NAME, q['ch'], CHAPTERS[q['ch'] - 1]) if lv else 'Задание обучающей цепочки, номер %d. ' % q['i']) + 'Даёт %s, сдать: %s.' % (q['from'], q['to'])
     return shell(q['url'], e(q['title']), e(lead), '\n'.join(body), eyebrow='Задания', crumbs=[('Задания', '/zadaniya/')], ptitle='%s — задание: что сделать и какая награда | %s' % (q['title'], NAME))
+
+
+def story_block():
+    if not STORY: return ''
+    out = ['<section id="syuzhet"><h2>Сюжет «%s»</h2><p>%d задания в трёх главах для тех, кто закончил обучение: с %d до %d уровня. Начинает <a href="/npc/belyy-mag/">Белый Маг</a>. Каждое задание открывается, когда ваш лучший боевой навык дорастёт до нужного уровня. До этого панель заданий показывает, сколько осталось.</p>'
+           '<p>Опыт получает каждый открытый боевой навык, ремёслам он не идёт. Если навык упёрся в предел «Башни», его опыт подождёт. Ещё дают золото, свитки в дорогу, пироги, удары или ауры под ваше оружие, а в конце каждой главы зелье опыта.</p></section>' % (STORY_NAME, len(STORY), STORY[0]['lv'], STORY[-1]['lv'])]
+    for c, t in enumerate(CHAPTERS, 1):
+        rows = []
+        for q in STORY:
+            if q['ch'] != c: continue
+            rows.append([str(q['lv']), '<a href="%s"><b>%s</b></a>' % (q['url'], e(q['title'])), '<a href="/npc/%s/">%s</a>' % (NPC_SLUG[keeper(q['from'])], e(q['from'])),
+                         '; '.join(e(low1(i, x['q'])) + (': %d' % x['n'] if x['n'] > 1 else '') for i, x in enumerate(q['goals'][''])), num(q['xp'][''])])
+        out.append('<section id="glava-%d"><h2>Глава %d. %s</h2><p>%s</p>%s</section>' % (c, c, e(t), STORY_ABOUT[c - 1], simple_table(['С уровня', 'Задание', 'Кто даёт', 'Что сделать', 'Опыт'], rows, (0, 4))))
+    return ''.join(out)
 
 
 def quests_index():
@@ -473,13 +494,14 @@ def quests_index():
     for q in QUESTS:
         g = [{'q': 'Взять и надеть выбранное оружие', 'n': 0}] if q['i'] == 3 else q['goals'].get('') or q['goals'].get('STR') or []
         rows.append([str(q['i']), '<a href="%s"><b>%s</b></a>' % (q['url'], e(q['title'])), '<a href="/npc/%s/">%s</a>' % (NPC_SLUG[keeper(q['from'])], e(q['from'])),
-                     '; '.join(e(x['q']) + (': %d' % x['n'] if x['n'] > 1 else '') for x in g) or e(q['todo'])])
-    body = ('<section><h2>Обучение</h2><p>%d заданий идут одно за другим и доводят примерно до 10 уровня. Начинает цепочку <a href="/npc/belyy-mag/">Белый Маг</a> в Городе Белого камня. Цели одинаковы для всех, а оружие и припасы дают по вашему выбору: воину, лучнику или магу.</p>%s</section>'
-            '<section><h2>Что потом</h2><div class="cards"><a class="lcard" href="/baza/zadaniya-dnya/"><b>Задания дня</b><span>Три новых задания каждый день и подарок за вход.</span></a>'
+                     '; '.join(e(low1(i, x['q'])) + (': %d' % x['n'] if x['n'] > 1 else '') for i, x in enumerate(g)) or e(q['todo'])])
+    toc = '<nav class="chips toc" aria-label="На странице"><a href="#obuchenie">Обучение</a>%s</nav>' % ''.join('<a href="#glava-%d">Глава %d. %s</a>' % (i, i, e(t)) for i, t in enumerate(CHAPTERS, 1)) if STORY else ''
+    body = toc + ('<section id="obuchenie"><h2>Обучение</h2><p>%d заданий идут одно за другим и доводят примерно до 10 уровня. Начинает цепочку <a href="/npc/belyy-mag/">Белый Маг</a> в Городе Белого камня. Цели одинаковы для всех, а оружие и припасы дают по вашему выбору: воину, лучнику или магу.</p>%s</section>'
+            '%s<section><h2>Каждый день и по праздникам</h2><div class="cards"><a class="lcard" href="/baza/zadaniya-dnya/"><b>Задания дня</b><span>Три новых задания каждый день и подарок за вход.</span></a>'
             '<a class="lcard" href="/baza/novyy-god/"><b>Новый год</b><span>Снеговики, снежинки и четыре задания Деда Мороза.</span></a>'
             '<a class="lcard" href="/baza/druzya/"><b>Приглашения друзей</b><span>Подарки вам и другу за каждую его ступень.</span></a></div></section>') % (
-        len(QUESTS), simple_table(['№', 'Задание', 'Кто даёт', 'Что сделать'], rows))
-    return shell('/zadaniya/', 'Задания', 'Обучающая цепочка с целями и наградами, ежедневные и праздничные задания.', body, ptitle='Задания игры «%s» — цели, награды и подсказки' % NAME)
+        len(QUESTS), simple_table(['№', 'Задание', 'Кто даёт', 'Что сделать'], rows), story_block())
+    return shell('/zadaniya/', 'Задания', 'Обучение, сюжет «%s», ежедневные и праздничные задания: цели, награды и подсказки.' % STORY_NAME if STORY else 'Обучающая цепочка с целями и наградами, ежедневные и праздничные задания.', body, ptitle='Задания игры «%s» — цели, награды и подсказки' % NAME)
 
 
 # ---------- вопросы ----------
@@ -587,7 +609,7 @@ def home_cards():
 def search_index():
     """assets/poisk.json: [что это, название, адрес, слова, пояснение]."""
     r = [['Житель', n, '/npc/%s/' % NPC_SLUG[n], ABOUT[n][0], ABOUT[n][0]] for n in NPCS]
-    r += [['Задание', q['title'], q['url'], 'задание квест', 'Даёт ' + q['from']] for q in QUESTS]
+    r += [['Задание', q['title'], q['url'], 'задание квест', '%sДаёт %s' % ('С %d уровня. ' % q['lv'] if q.get('lv') else '', q['from'])] for q in QUESTS + STORY]
     r += [['Правила', a['title'], a['url'], a['find'], a['lead']] for a in ART.values()]
     r += [['Раздел', s[2], '/baza/%s/' % s[1], s[3], '%d шт. в одной таблице' % len(of_kind(s[0]))] for s in SECTIONS]
     r += [['Раздел', 'Изделия на продажу', '/baza/izdeliya/', 'товары подкова сундук заработок', ''], ['Раздел', 'Монстры в таблице', '/baza/monstry/', 'характеристики монстров мобы атака защита броня', ''],
@@ -603,7 +625,7 @@ def build():
     pages.update({'/baza/%s/' % s[1]: section_page(s) for s in SECTIONS})
     pages.update({a['url']: article(a) for a in ART.values()})
     pages.update({'/npc/%s/' % NPC_SLUG[n]: npc_page(n) for n in NPCS})
-    pages.update({q['url']: quest_page(q) for q in QUESTS})
+    pages.update({q['url']: quest_page(q) for q in QUESTS + STORY})
     for p, s in pages.items():
         write(p, s)
         d = p.strip('/').split('/')
