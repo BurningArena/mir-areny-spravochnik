@@ -540,7 +540,7 @@ function hpT(m){ return String(m[3]); }
   function disc(X,Y,r,ring){ ctx.beginPath(); ctx.arc(X,Y,r,0,6.2832); ctx.fillStyle="#f3ead3"; ctx.fill(); ctx.strokeStyle=ring; ctx.lineWidth=r>11?2:1.5; ctx.stroke(); }
   function label(t,X,Y){ ctx.lineWidth=3; ctx.strokeStyle=col("--panel"); ctx.strokeText(t,X,Y); ctx.fillStyle=col("--ink"); ctx.fillText(t,X,Y); }
   function drawMobs(){ if(!MOB.s) return;
-    var sc=view.scale, r=Math.max(2.4,Math.min(5,sc*2.2)), R0=Math.max(8,Math.min(18,7+sc*4.5)), gap=2*R0+3+Math.max(0,30*(1-sc)), lab=sc>0.9, i, s, X, Y;
+    var sc=view.scale, r=Math.max(1.6,Math.min(5,sc*2.2+.6)), R0=Math.max(8,Math.min(18,7+sc*4.5)), gap=2*R0+3+Math.max(0,30*(1-sc)), lab=sc>0.9, i, s, X, Y;
     ctx.font="600 "+(sc>2?12:10)+"px "+col("--font"); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.lineJoin="round";
     PICS=[]; var cell={}, G=gap, ready=mobImg.complete&&mobImg.naturalWidth;
     // места считаем по всей карте, а не по видимой части: при сдвиге картинки не перескакивают
@@ -552,7 +552,7 @@ function hpT(m){ return String(m[3]); }
     for(i=0;i<MOB.s.length;i++){ s=MOB.s[i]; if(!layers.mob[s[0]]||shown.has(s)) continue; X=sx(s[1]); Y=sy(s[2]); if(X<-20||X>W+20||Y<-20||Y>H+20) continue;
       var hit=(selMob==null&&!lootHit&&!selS)||selMob===s[0]||(selMob==null&&lootHit&&lootHit[s[0]]);
       ctx.globalAlpha=hit?1:.18; ctx.fillStyle=mobCol(s[0]); ctx.strokeStyle="#fff"; ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(X,Y-r); ctx.lineTo(X+r,Y); ctx.lineTo(X,Y+r); ctx.lineTo(X-r,Y); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(X,Y-r); ctx.lineTo(X+r,Y); ctx.lineTo(X,Y+r); ctx.lineTo(X-r,Y); ctx.closePath(); ctx.fill(); if(sc>.45) ctx.stroke(); }
     ctx.globalAlpha=1; var marked=selMob!=null||lootHit, k=R0*1.5;
     ctx.imageSmoothingQuality="high";
     for(i=PICS.length-1;i>=0;i--){ s=PICS[i]; X=sx(s[1]); Y=sy(s[2]); if(X<-30||X>W+30||Y<-30||Y>H+30) continue;
