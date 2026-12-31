@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://arena2d-fans.ru/</loc><priority>1.0</priority></url>
+  <url><loc>https://arena2d-fans.ru/3d/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/gde-dobyt/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/items/</loc><priority>0.8</priority></url>
@@ -20,6 +21,13 @@
   <url><loc>https://arena2d-fans.ru/umeniya/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/voprosy/</loc><priority>0.8</priority></url>
   <url><loc>https://arena2d-fans.ru/zadaniya/</loc><priority>0.8</priority></url>
+  <url><loc>https://arena2d-fans.ru/3d/karta/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/3d/lavki/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/3d/magiya/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/3d/moby/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/3d/primerka/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/3d/remeslo/</loc><priority>0.6</priority></url>
+  <url><loc>https://arena2d-fans.ru/3d/veshchi/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/amulety/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/artefakty/</loc><priority>0.6</priority></url>
   <url><loc>https://arena2d-fans.ru/baza/aury/</loc><priority>0.6</priority></url>

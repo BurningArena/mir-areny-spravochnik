@@ -17,14 +17,15 @@ HOME = GAME + '/home'                        # куда ведёт кнопка 
 FORUM = 'https://forum.arena2d-fans.ru'      # пустая строка — убрать форум из меню и новостей
 FORUM_FEED = False                           # показывать на главной свежие темы форума
 REPORT = 'https://vk.me/join/NVCnqEC6NfPI6hRzASA8z0_OZMQvgGF81BE='   # чат, куда уходят сообщения об ошибках
+GAME3D = 'https://mirareny.ru/3d/'   # адрес 3D-игры для кнопок «Играть» в разделе /3d/; пусто — кнопок нет
 METRIKA = 115014270
-V = {'css': 22, 'tools': 28, 'calc': 4, 'data': 23}   # номера версий файлов: увеличьте, если правили сам файл
+V = {'css': 23, 'tools': 28, 'calc': 4, 'data': 23, 'd3': 1}   # номера версий файлов: увеличьте, если правили сам файл
 
 GAME_HOST = GAME.split('//')[1]
 
 LOGO = '<a class="logo" href="/">Мир <span>Арены</span> <small class="fan">справочник</small></a>'
 MENU = [('/baza/', 'База знаний'), ('/mobs/', 'Монстры'), ('/items/', 'Предметы'), ('/map/', 'Карта'), ('/magiya/', 'Магия'),
-        ('/tools/', 'Инструменты')] + ([(FORUM + '/', 'Форум')] if FORUM else []) + [('/news/', 'Новости')]
+        ('/tools/', 'Инструменты'), ('/3d/', '3D')] + ([(FORUM + '/', 'Форум')] if FORUM else []) + [('/news/', 'Новости')]
 SEARCH = ('<button class="sbtn" type="button" data-search aria-label="Поиск по сайту"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'
           '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>')
 
