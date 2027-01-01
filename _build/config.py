@@ -19,7 +19,7 @@ FORUM_FEED = False                           # показывать на гла�
 REPORT = 'https://vk.me/join/NVCnqEC6NfPI6hRzASA8z0_OZMQvgGF81BE='   # чат, куда уходят сообщения об ошибках
 GAME3D = 'https://mirareny.ru/3d/'   # адрес 3D-игры для кнопок «Играть» в разделе /3d/; пусто — кнопок нет
 METRIKA = 115014270
-V = {'css': 23, 'tools': 28, 'calc': 4, 'data': 23, 'd3': 2}   # номера версий файлов: увеличьте, если правили сам файл
+V = {'css': 23, 'tools': 28, 'calc': 4, 'data': 23, 'd3': 3}   # номера версий файлов: увеличьте, если правили сам файл
 
 GAME_HOST = GAME.split('//')[1]
 

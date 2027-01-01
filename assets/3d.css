@@ -3,7 +3,7 @@
 @media(max-width:1300px){.d3 .fan{display:inline-block}}
 .d3 .nav a[aria-current]{background:var(--glass);color:#fff}
 .d3 .nav a{display:block!important}
-.zn{display:inline-block;width:36px;height:36px;flex:none;border-radius:8px;background:#0a1412 url(/img/3d/znachki.webp?v=2) no-repeat;box-shadow:0 0 0 1px var(--line);vertical-align:middle}
+.zn{display:inline-block;width:36px;height:36px;flex:none;border-radius:8px;background:#0a1412 url(/img/3d/znachki.webp?v=3) no-repeat;box-shadow:0 0 0 1px var(--line);vertical-align:middle}
 .zn.m{width:24px;height:24px;border-radius:6px;background-size:768px auto}
 .lk{font:inherit;color:var(--ice);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:rgba(214,238,245,.35);text-underline-offset:3px}.lk:hover{color:var(--red2)}
 .lk .zn{margin-right:7px}
